@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Us | FinCalcHub",
-  description: "Learn about FinCalcHub's mission to make personal finance math transparent and accessible.",
+  title: "About Us | Sumly",
+  description: "Learn about Sumly's mission to make personal finance math transparent and accessible.",
 };
 
 export default function AboutPage() {
@@ -15,13 +15,13 @@ export default function AboutPage() {
             About
           </p>
           <h1 className="font-display text-3xl sm:text-4xl text-slate-950">
-            About FinCalcHub
+            About Sumly
           </h1>
         </div>
 
         <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700">
           <p>
-            FinCalcHub is an independent financial tools and comparison directory built
+            Sumly is an independent financial tools and comparison directory built
             to help individuals, freelancers, creators, and families run clear numbers
             before making borrowing, investing, or pricing decisions.
           </p>

@@ -4,7 +4,7 @@ import { SCENARIOS } from "@/data/scenarios";
 import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
-  title: "Pre-Calculated SIP, Loan EMI & Compound Interest Scenarios | FinCalcHub",
+  title: "Pre-Calculated SIP, Loan EMI & Compound Interest Scenarios | Sumly",
   description:
     "Browse 56+ pre-calculated SIP return tables, Home & Personal Loan EMI schedules, and global compound interest projections.",
 };

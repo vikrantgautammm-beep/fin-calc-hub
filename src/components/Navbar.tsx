@@ -6,11 +6,11 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link href="/" className="flex items-center gap-3 group">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-800 text-sm font-bold tracking-tight text-white shadow-sm group-hover:bg-emerald-700 transition-colors">
-            FC
+            S
           </span>
           <div className="leading-tight">
             <span className="text-[17px] font-bold tracking-tight text-slate-900">
-              FinCalc<span className="text-emerald-700">Hub</span>
+              Sum<span className="text-emerald-700">ly</span>
             </span>
             <p className="hidden text-[11px] font-medium text-slate-500 sm:block">
               Financial Math &amp; Comparisons

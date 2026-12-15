@@ -24,7 +24,7 @@ export async function generateMetadata({
   const sc = getScenarioBySlug(slug);
   if (!sc) return {};
   return {
-    title: `${sc.seoTitle} | FinCalcHub`,
+    title: `${sc.seoTitle} | Sumly`,
     description: sc.seoDescription,
   };
 }

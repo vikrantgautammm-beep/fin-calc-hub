@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | FinCalcHub",
-  description: "Privacy Policy and cookie usage disclosure for FinCalcHub.",
+  title: "Privacy Policy | Sumly",
+  description: "Privacy Policy and cookie usage disclosure for Sumly.",
 };
 
 export default function PrivacyPolicyPage() {

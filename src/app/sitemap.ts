@@ -3,7 +3,7 @@ import { CALCULATORS } from "@/data/calculators";
 import { SCENARIOS } from "@/data/scenarios";
 import { COMPARISONS } from "@/data/comparisons";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://fincalchub.example.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://sumly.co";
 
 const LAST_MODIFIED = "2026-12-15";
 
