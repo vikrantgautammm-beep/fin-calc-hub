@@ -1,0 +1,478 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import {
+  calculateCompound,
+  calculateEMI,
+  calculateSIP,
+  CurrencyCode,
+  formatMoney,
+} from "@/lib/finance";
+
+interface InteractiveCalculatorProps {
+  slug: string;
+  initialCurrency?: CurrencyCode;
+  initialAmount?: number;
+  initialRate?: number;
+  initialYears?: number;
+  initialPrincipal?: number;
+}
+
+function InputField({
+  label,
+  value,
+  onChange,
+  min = 0,
+  max,
+  step = 1,
+  suffix,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  suffix?: string;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between text-sm">
+        <label className="font-medium text-slate-700">{label}</label>
+        {suffix && <span className="text-xs font-semibold text-emerald-700">{suffix}</span>}
+      </div>
+      <input
+        type="number"
+        value={Number.isNaN(value) ? "" : value}
+        min={min}
+        max={max}
+        step={step}
+        onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
+        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+      />
+      {max !== undefined && (
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={Math.min(max, Math.max(min, value))}
+          onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
+          className="w-full accent-emerald-600 cursor-pointer"
+        />
+      )}
+    </div>
+  );
+}
+
+function StatCard({
+  label,
+  value,
+  accent = "slate",
+}: {
+  label: string;
+  value: string;
+  accent?: "slate" | "emerald" | "amber" | "blue";
+}) {
+  const styles = {
+    slate: "border-slate-200 bg-slate-50 text-slate-900",
+    emerald: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    amber: "border-amber-200 bg-amber-50 text-amber-800",
+    blue: "border-blue-200 bg-blue-50 text-blue-800",
+  }[accent];
+
+  return (
+    <div className={`rounded-xl border p-4 ${styles}`}>
+      <p className="text-xs font-medium uppercase tracking-wide opacity-75">{label}</p>
+      <p className="mt-1 text-xl font-bold sm:text-2xl">{value}</p>
+    </div>
+  );
+}
+
+export function InteractiveCalculator({
+  slug,
+  initialCurrency = "INR",
+  initialAmount,
+  initialRate,
+  initialYears,
+  initialPrincipal,
+}: InteractiveCalculatorProps) {
+  const [currency, setCurrency] = useState<CurrencyCode>(initialCurrency);
+
+  // Shared numeric states tailored per calculator
+  const [amount, setAmount] = useState<number>(
+    initialAmount ??
+      (slug === "emi-calculator"
+        ? 2500000
+        : slug === "freelance-rate-calculator"
+        ? 1200000
+        : slug === "profit-margin-calculator"
+        ? 5000
+        : slug === "gst-vat-calculator"
+        ? 10000
+        : slug === "salary-to-hourly-calculator"
+        ? 1200000
+        : slug === "youtube-earnings-calculator"
+        ? 25000
+        : 10000)
+  );
+  const [secondary, setSecondary] = useState<number>(
+    initialPrincipal ??
+      (slug === "profit-margin-calculator"
+        ? 3000
+        : slug === "freelance-rate-calculator"
+        ? 150000
+        : slug === "youtube-earnings-calculator"
+        ? 2.5
+        : 50000)
+  );
+  const [rate, setRate] = useState<number>(
+    initialRate ??
+      (slug === "emi-calculator"
+        ? 8.75
+        : slug === "gst-vat-calculator"
+        ? 18
+        : slug === "freelance-rate-calculator"
+        ? 20
+        : 12)
+  );
+  const [years, setYears] = useState<number>(
+    initialYears ?? (slug === "salary-to-hourly-calculator" ? 40 : 10)
+  );
+  const [gstMode, setGstMode] = useState<"add" | "remove">("add");
+
+  const sipResult = useMemo(() => calculateSIP(amount, rate, years), [amount, rate, years]);
+  const emiResult = useMemo(() => calculateEMI(amount, rate, years), [amount, rate, years]);
+  const compoundResult = useMemo(
+    () => calculateCompound(secondary, amount, rate, years),
+    [secondary, amount, rate, years]
+  );
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <h2 className="text-base font-bold text-slate-900 sm:text-lg">
+          Interactive Calculator
+        </h2>
+        <div className="flex items-center gap-1.5">
+          {(["INR", "USD", "EUR", "GBP"] as CurrencyCode[]).map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCurrency(c)}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                currency === c
+                  ? "bg-emerald-600 text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {slug === "sip-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField
+              label="Monthly SIP Investment"
+              value={amount}
+              onChange={setAmount}
+              min={500}
+              max={200000}
+              step={500}
+              suffix={formatMoney(amount, currency)}
+            />
+            <InputField
+              label="Expected Annual Return (%)"
+              value={rate}
+              onChange={setRate}
+              min={1}
+              max={30}
+              step={0.5}
+              suffix={`${rate}%`}
+            />
+            <InputField
+              label="Investment Period (Years)"
+              value={years}
+              onChange={setYears}
+              min={1}
+              max={40}
+              step={1}
+              suffix={`${years} Yrs`}
+            />
+          </div>
+
+          <div className="space-y-5 lg:col-span-7">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <StatCard label="Invested Amount" value={formatMoney(sipResult.invested, currency)} />
+              <StatCard label="Est. Wealth Gain" value={formatMoney(sipResult.gain, currency)} accent="blue" />
+              <StatCard label="Total Maturity Value" value={formatMoney(sipResult.maturity, currency)} accent="emerald" />
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th className="px-3 py-2.5 font-semibold">Year</th>
+                    <th className="px-3 py-2.5 font-semibold">Invested</th>
+                    <th className="px-3 py-2.5 font-semibold">Gain</th>
+                    <th className="px-3 py-2.5 font-semibold">Total Value</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {sipResult.schedule
+                    .filter((_, idx) => idx === 0 || (idx + 1) % Math.max(1, Math.floor(years / 5)) === 0 || idx === years - 1)
+                    .map((row) => (
+                      <tr key={row.year} className="hover:bg-slate-50">
+                        <td className="px-3 py-2 font-medium">Year {row.year}</td>
+                        <td className="px-3 py-2">{formatMoney(row.invested, currency)}</td>
+                        <td className="px-3 py-2 text-emerald-700">+{formatMoney(row.gain, currency)}</td>
+                        <td className="px-3 py-2 font-semibold">{formatMoney(row.value, currency)}</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {slug === "emi-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField
+              label="Loan Principal Amount"
+              value={amount}
+              onChange={setAmount}
+              min={50000}
+              max={20000000}
+              step={50000}
+              suffix={formatMoney(amount, currency)}
+            />
+            <InputField
+              label="Interest Rate (% p.a.)"
+              value={rate}
+              onChange={setRate}
+              min={1}
+              max={24}
+              step={0.25}
+              suffix={`${rate}%`}
+            />
+            <InputField
+              label="Loan Tenure (Years)"
+              value={years}
+              onChange={setYears}
+              min={1}
+              max={30}
+              step={1}
+              suffix={`${years} Yrs`}
+            />
+          </div>
+
+          <div className="space-y-5 lg:col-span-7">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <StatCard label="Monthly EMI" value={formatMoney(emiResult.emi, currency)} accent="emerald" />
+              <StatCard label="Total Interest" value={formatMoney(emiResult.totalInterest, currency)} accent="amber" />
+              <StatCard label="Total Repayment" value={formatMoney(emiResult.totalPayment, currency)} />
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600 space-y-2">
+              <div className="flex justify-between font-medium">
+                <span>Principal ({Math.round((emiResult.principal / Math.max(1, emiResult.totalPayment)) * 100)}%)</span>
+                <span>Interest ({Math.round((emiResult.totalInterest / Math.max(1, emiResult.totalPayment)) * 100)}%)</span>
+              </div>
+              <div className="h-3 w-full overflow-hidden rounded-full bg-amber-400">
+                <div
+                  className="h-full bg-emerald-600"
+                  style={{ width: `${Math.min(100, Math.round((emiResult.principal / Math.max(1, emiResult.totalPayment)) * 100))}%` }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {slug === "compound-interest-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField
+              label="Starting Principal"
+              value={secondary}
+              onChange={setSecondary}
+              min={0}
+              max={1000000}
+              step={1000}
+              suffix={formatMoney(secondary, currency)}
+            />
+            <InputField
+              label="Monthly Contribution"
+              value={amount}
+              onChange={setAmount}
+              min={0}
+              max={100000}
+              step={500}
+              suffix={formatMoney(amount, currency)}
+            />
+            <InputField
+              label="Annual Return Rate (%)"
+              value={rate}
+              onChange={setRate}
+              min={1}
+              max={25}
+              step={0.5}
+              suffix={`${rate}%`}
+            />
+            <InputField
+              label="Years to Grow"
+              value={years}
+              onChange={setYears}
+              min={1}
+              max={40}
+              step={1}
+              suffix={`${years} Yrs`}
+            />
+          </div>
+
+          <div className="space-y-5 lg:col-span-7">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <StatCard label="Total Contributed" value={formatMoney(compoundResult.invested, currency)} />
+              <StatCard label="Interest Earned" value={formatMoney(compoundResult.gain, currency)} accent="blue" />
+              <StatCard label="Future Balance" value={formatMoney(compoundResult.maturity, currency)} accent="emerald" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {slug === "freelance-rate-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="Target Annual Take-Home" value={amount} onChange={setAmount} min={10000} max={10000000} step={10000} suffix={formatMoney(amount, currency)} />
+            <InputField label="Annual Business Expenses" value={secondary} onChange={setSecondary} min={0} max={2000000} step={5000} suffix={formatMoney(secondary, currency)} />
+            <InputField label="Tax Buffer (%)" value={rate} onChange={setRate} min={0} max={45} step={1} suffix={`${rate}%`} />
+            <InputField label="Billable Hours / Week" value={years} onChange={setYears} min={5} max={60} step={1} suffix={`${years} hrs`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const grossNeeded = (amount + secondary) / Math.max(0.1, 1 - rate / 100);
+              const annualBillableHours = Math.max(1, years * 48);
+              const hourly = grossNeeded / annualBillableHours;
+              return (
+                <>
+                  <StatCard label="Minimum Hourly Rate" value={formatMoney(hourly, currency)} accent="emerald" />
+                  <StatCard label="Day Rate (8 hrs)" value={formatMoney(hourly * 8, currency)} accent="blue" />
+                  <StatCard label="Gross Annual Target" value={formatMoney(grossNeeded, currency)} />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "profit-margin-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="Selling Price / Revenue" value={amount} onChange={setAmount} min={0} step={100} suffix={formatMoney(amount, currency)} />
+            <InputField label="Total Cost / Expenses" value={secondary} onChange={setSecondary} min={0} step={100} suffix={formatMoney(secondary, currency)} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const profit = amount - secondary;
+              const margin = amount > 0 ? (profit / amount) * 100 : 0;
+              const markup = secondary > 0 ? (profit / secondary) * 100 : 0;
+              return (
+                <>
+                  <StatCard label="Net Profit" value={formatMoney(profit, currency)} accent="emerald" />
+                  <StatCard label="Profit Margin %" value={`${margin.toFixed(1)}%`} accent="blue" />
+                  <StatCard label="Markup %" value={`${markup.toFixed(1)}%`} />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "gst-vat-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => setGstMode("add")}
+                className={`flex-1 rounded-lg py-2 text-xs font-semibold ${gstMode === "add" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}
+              >
+                Add Tax (Exclusive → Inclusive)
+              </button>
+              <button
+                type="button"
+                onClick={() => setGstMode("remove")}
+                className={`flex-1 rounded-lg py-2 text-xs font-semibold ${gstMode === "remove" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}
+              >
+                Remove Tax (Inclusive → Base)
+              </button>
+            </div>
+            <InputField label="Amount" value={amount} onChange={setAmount} min={0} step={100} suffix={formatMoney(amount, currency)} />
+            <InputField label="Tax Rate (%)" value={rate} onChange={setRate} min={0} max={35} step={1} suffix={`${rate}%`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const base = gstMode === "add" ? amount : amount / (1 + rate / 100);
+              const tax = gstMode === "add" ? amount * (rate / 100) : amount - base;
+              const total = base + tax;
+              return (
+                <>
+                  <StatCard label="Base Amount" value={formatMoney(base, currency)} />
+                  <StatCard label={`Tax (${rate}%)`} value={formatMoney(tax, currency)} accent="amber" />
+                  <StatCard label="Final Invoice Total" value={formatMoney(total, currency)} accent="emerald" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "salary-to-hourly-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="Annual Salary" value={amount} onChange={setAmount} min={10000} step={10000} suffix={formatMoney(amount, currency)} />
+            <InputField label="Hours Worked / Week" value={years} onChange={setYears} min={10} max={80} step={1} suffix={`${years} hrs`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const hourly = amount / Math.max(1, years * 52);
+              return (
+                <>
+                  <StatCard label="Hourly Pay" value={formatMoney(hourly, currency)} accent="emerald" />
+                  <StatCard label="Monthly Pay" value={formatMoney(amount / 12, currency)} accent="blue" />
+                  <StatCard label="Weekly Pay" value={formatMoney(amount / 52, currency)} />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "youtube-earnings-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="Daily Video Views" value={amount} onChange={setAmount} min={100} max={2000000} step={500} suffix={amount.toLocaleString()} />
+            <InputField label={`Estimated RPM (${currency})`} value={secondary} onChange={setSecondary} min={0.2} max={50} step={0.25} suffix={`${secondary}`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const monthlyViews = amount * 30;
+              const monthlyRev = (monthlyViews / 1000) * secondary;
+              return (
+                <>
+                  <StatCard label="Daily Est. Revenue" value={formatMoney((amount / 1000) * secondary, currency)} />
+                  <StatCard label="Monthly Est. Revenue" value={formatMoney(monthlyRev, currency)} accent="emerald" />
+                  <StatCard label="Yearly Est. Revenue" value={formatMoney(monthlyRev * 12, currency)} accent="blue" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
