@@ -28,6 +28,7 @@ export default function HomePage() {
       "@type": "Organization",
       name: "RupeeMetric",
       url: "https://www.rupeemetric.in",
+      logo: "https://www.rupeemetric.in/logo.svg",
     },
   };
 

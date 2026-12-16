@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "@/components/Logo";
 
 export function Footer() {
   return (
@@ -6,9 +7,12 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <p className="text-base font-bold tracking-tight text-slate-900">
-              Rupee<span className="text-emerald-700">Metric</span>
-            </p>
+            <div className="flex items-center gap-2.5">
+              <LogoMark className="h-7 w-7" />
+              <p className="text-base font-bold tracking-tight text-slate-900">
+                Rupee<span className="text-emerald-700">Metric</span>
+              </p>
+            </div>
             <p className="text-xs leading-relaxed text-slate-500">
               Independent financial calculators, pre-computed loan &amp; SIP schedules,
               and transparent side-by-side comparisons.
