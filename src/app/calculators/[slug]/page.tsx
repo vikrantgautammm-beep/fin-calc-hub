@@ -60,6 +60,8 @@ export default async function CalculatorPage({
     url: `https://www.rupeemetric.in/calculators/${calc.slug}`,
     applicationCategory: "FinanceApplication",
     operatingSystem: "Any",
+    isAccessibleForFree: true,
+    inLanguage: "en-IN",
     offers: {
       "@type": "Offer",
       price: "0",

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms & Disclaimer | RupeeMetric",
   description: "Terms of use and financial disclaimer for RupeeMetric.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

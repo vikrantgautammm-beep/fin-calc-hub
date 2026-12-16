@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact Us | RupeeMetric",
   description: "Get in touch with the RupeeMetric team for feedback, corrections, or partnerships.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

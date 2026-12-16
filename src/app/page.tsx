@@ -22,6 +22,7 @@ export default function HomePage() {
     "@type": "WebSite",
     name: "RupeeMetric",
     url: "https://www.rupeemetric.in",
+    inLanguage: "en-IN",
     description:
       "Free interactive finance calculators (SIP, EMI, Compound Interest, GST, Freelance Rate), pre-calculated scenarios, and financial comparisons.",
     publisher: {
