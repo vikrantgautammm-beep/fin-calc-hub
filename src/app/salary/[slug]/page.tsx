@@ -72,11 +72,25 @@ export default async function SalaryDetailPage({
 
   const nearby = SALARIES.filter((s) => s.slug !== sal.slug).slice(0, 6);
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.rupeemetric.in" },
+      { "@type": "ListItem", position: 2, name: "In-Hand Salary", item: "https://www.rupeemetric.in/salary" },
+      { "@type": "ListItem", position: 3, name: `${sal.lpa} LPA`, item: `https://www.rupeemetric.in/salary/${sal.slug}` },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <nav className="text-xs text-slate-500 flex items-center gap-2">
@@ -140,6 +154,29 @@ export default async function SalaryDetailPage({
               <p className="mt-1 text-sm leading-relaxed text-slate-600">{faq.a}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-stone-200 bg-stone-50 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">Wealth Tip</p>
+          <p className="text-sm font-semibold text-slate-900">
+            Investing 20% ({formatMoney(Math.round(newInHandAfterPf * 0.2), "INR")}/mo) in an equity SIP builds long-term financial freedom.
+          </p>
+        </div>
+        <div className="flex gap-2.5">
+          <Link
+            href="/calculators/sip-calculator"
+            className="rounded-xl bg-emerald-800 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+          >
+            Open SIP Calculator →
+          </Link>
+          <Link
+            href="/guides/new-vs-old-tax-regime-fy-2025-26"
+            className="rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-slate-400"
+          >
+            Tax Regime Guide
+          </Link>
         </div>
       </section>
 

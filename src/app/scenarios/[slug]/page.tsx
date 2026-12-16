@@ -209,6 +209,66 @@ export default async function ScenarioDetailPage({
       <AdSlot slotName="in-content" />
 
       <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4">
+        <h2 className="text-lg font-bold text-slate-900">
+          {"emi" in summary ? "Interest Rate Sensitivity Comparison" : "Return Rate Comparison"}
+        </h2>
+        <p className="text-xs text-slate-500">
+          See how a small change in annual rate affects your {sc.title.toLowerCase()}.
+        </p>
+        <div className="overflow-x-auto rounded-xl border border-stone-200">
+          <table className="w-full text-left text-xs sm:text-sm">
+            <thead className="bg-stone-50 text-slate-600">
+              <tr>
+                <th className="px-4 py-2.5 font-semibold">Annual Rate</th>
+                <th className="px-4 py-2.5 font-semibold">
+                  {"emi" in summary ? "Monthly EMI" : "Total Invested"}
+                </th>
+                <th className="px-4 py-2.5 font-semibold">
+                  {"emi" in summary ? "Total Interest" : "Estimated Gain"}
+                </th>
+                <th className="px-4 py-2.5 font-semibold">
+                  {"emi" in summary ? "Total Repayment" : "Final Value"}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100 tabular-nums">
+              {[sc.annualRate - 1, sc.annualRate, sc.annualRate + 1].map((r) => {
+                const res =
+                  sc.type === "sip"
+                    ? calculateSIP(sc.amount, r, sc.years)
+                    : sc.type === "emi"
+                    ? calculateEMI(sc.amount, r, sc.years)
+                    : sc.type === "fd"
+                    ? calculateFD(sc.amount, r, sc.years)
+                    : sc.type === "lumpsum"
+                    ? calculateLumpsum(sc.amount, r, sc.years)
+                    : calculateCompound(sc.initialPrincipal ?? 0, sc.amount, r, sc.years);
+                const isBase = r === sc.annualRate;
+                return (
+                  <tr key={r} className={isBase ? "bg-emerald-50/50 font-semibold" : ""}>
+                    <td className="px-4 py-2.5">{r.toFixed(2)}% p.a. {isBase ? "(Base)" : ""}</td>
+                    {"emi" in res ? (
+                      <>
+                        <td className="px-4 py-2.5">{formatMoney(res.emi, sc.currency)}</td>
+                        <td className="px-4 py-2.5 text-amber-800">{formatMoney(res.totalInterest, sc.currency)}</td>
+                        <td className="px-4 py-2.5">{formatMoney(res.totalPayment, sc.currency)}</td>
+                      </>
+                    ) : (
+                      <>
+                        <td className="px-4 py-2.5">{formatMoney(res.invested, sc.currency)}</td>
+                        <td className="px-4 py-2.5 text-emerald-800">+{formatMoney(res.gain, sc.currency)}</td>
+                        <td className="px-4 py-2.5">{formatMoney(res.maturity, sc.currency)}</td>
+                      </>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4">
         <h2 className="text-lg font-bold text-slate-900">Key Questions Answered</h2>
         <div className="divide-y divide-stone-100">
           {scenarioFaqs.map((faq) => (
@@ -218,6 +278,31 @@ export default async function ScenarioDetailPage({
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="rounded-2xl border border-stone-200 bg-stone-50 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">Recommended Next Step</p>
+          <p className="text-sm font-semibold text-slate-900">
+            {sc.type === "emi"
+              ? "Want to close your loan years faster and save lakhs in interest?"
+              : sc.type === "fd"
+              ? "Compare Bank FD returns against Debt Mutual Funds & SWP."
+              : "See how a 10% annual Step-Up SIP doubles your long-term wealth."}
+          </p>
+        </div>
+        <Link
+          href={
+            sc.type === "emi"
+              ? "/guides/how-to-close-home-loan-early"
+              : sc.type === "fd"
+              ? "/compare/fd-vs-debt-mutual-funds"
+              : "/compare/step-up-sip-vs-regular-sip"
+          }
+          className="rounded-xl bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-800 transition-colors"
+        >
+          Read Guide →
+        </Link>
       </section>
 
       <section className="space-y-4">

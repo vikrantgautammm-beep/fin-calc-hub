@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CALCULATORS } from "@/data/calculators";
 import { SCENARIOS } from "@/data/scenarios";
 import { COMPARISONS } from "@/data/comparisons";
+import { GUIDES } from "@/data/guides";
+import { SALARIES } from "@/data/salaries";
 import { AdSlot } from "@/components/AdSlot";
 import { HeroQuickCalc, HomeCalculatorExplorer } from "@/components/HomeDirectory";
 
@@ -157,7 +159,7 @@ export default function HomePage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {COMPARISONS.map((cmp) => (
+          {COMPARISONS.slice(0, 8).map((cmp) => (
             <Link
               key={cmp.slug}
               href={`/compare/${cmp.slug}`}
@@ -174,6 +176,66 @@ export default function HomePage() {
               </p>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* In-Hand Salary & Guides Hub */}
+      <section className="grid gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-6 space-y-4">
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
+                Salary Breakdowns
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl text-slate-950">
+                Popular CTC to In-Hand
+              </h2>
+            </div>
+            <Link href="/salary" className="text-xs font-semibold text-emerald-800 hover:underline">
+              All {SALARIES.length} →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            {[6, 8, 10, 12, 15, 20, 25, 30, 50].map((lpa) => (
+              <Link
+                key={lpa}
+                href={`/salary/${lpa}-lpa-in-hand-salary`}
+                className="rounded-xl border border-stone-200 bg-white px-3.5 py-3 text-xs font-bold text-slate-800 hover:border-emerald-700 hover:text-emerald-800 transition-colors"
+              >
+                {lpa} LPA In-Hand →
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-6 space-y-4">
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
+                Playbooks
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl text-slate-950">
+                Practical Money Guides
+              </h2>
+            </div>
+            <Link href="/guides" className="text-xs font-semibold text-emerald-800 hover:underline">
+              All {GUIDES.length} →
+            </Link>
+          </div>
+          <div className="space-y-2.5">
+            {GUIDES.slice(0, 3).map((g) => (
+              <Link
+                key={g.slug}
+                href={`/guides/${g.slug}`}
+                className="block rounded-xl border border-stone-200 bg-white px-4 py-3 hover:border-emerald-700 transition-colors"
+              >
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                  {g.category} · {g.readTime}
+                </span>
+                <p className="text-sm font-bold text-slate-900 mt-0.5">{g.title}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </div>
