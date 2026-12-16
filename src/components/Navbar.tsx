@@ -18,21 +18,21 @@ export function Navbar() {
           </div>
         </Link>
 
-        <nav className="flex items-center gap-6 text-sm font-medium text-slate-600">
+        <nav className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-slate-600">
           <Link href="/#calculators" className="hover:text-slate-950 transition-colors">
             Calculators
           </Link>
-          <Link href="/scenarios" className="hover:text-slate-950 transition-colors">
+          <Link href="/salary" className="hover:text-slate-950 transition-colors">
+            Salary
+          </Link>
+          <Link href="/scenarios" className="hidden md:inline-block hover:text-slate-950 transition-colors">
             Scenarios
           </Link>
-          <Link href="/compare" className="hover:text-slate-950 transition-colors">
-            Comparisons
+          <Link href="/compare" className="hidden sm:inline-block hover:text-slate-950 transition-colors">
+            Compare
           </Link>
-          <Link
-            href="/about"
-            className="hidden sm:inline-block rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-950 transition-colors"
-          >
-            About
+          <Link href="/guides" className="hover:text-slate-950 transition-colors">
+            Guides
           </Link>
         </nav>
       </div>

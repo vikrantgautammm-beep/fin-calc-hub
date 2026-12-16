@@ -32,10 +32,10 @@ export function Footer() {
               Directories
             </p>
             <ul className="mt-3 space-y-2.5 text-xs font-medium">
-              <li><Link href="/scenarios" className="hover:text-emerald-700">All Scenarios (56+)</Link></li>
-              <li><Link href="/compare" className="hover:text-emerald-700">All Comparisons</Link></li>
-              <li><Link href="/compare/sip-vs-fd" className="hover:text-emerald-700">SIP vs Fixed Deposit</Link></li>
-              <li><Link href="/compare/old-vs-new-tax-regime" className="hover:text-emerald-700">Old vs New Tax Regime</Link></li>
+              <li><Link href="/scenarios" className="hover:text-emerald-700">All Scenarios (212)</Link></li>
+              <li><Link href="/salary" className="hover:text-emerald-700">In-Hand Salary (4–50 LPA)</Link></li>
+              <li><Link href="/guides" className="hover:text-emerald-700">Finance &amp; Tax Guides</Link></li>
+              <li><Link href="/compare" className="hover:text-emerald-700">All Comparisons (20)</Link></li>
             </ul>
           </div>
 

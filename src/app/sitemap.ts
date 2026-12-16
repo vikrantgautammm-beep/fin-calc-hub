@@ -2,20 +2,29 @@ import type { MetadataRoute } from "next";
 import { CALCULATORS } from "@/data/calculators";
 import { SCENARIOS } from "@/data/scenarios";
 import { COMPARISONS } from "@/data/comparisons";
+import { SALARIES } from "@/data/salaries";
+import { GUIDES } from "@/data/guides";
 
 const BASE_URL = "https://www.rupeemetric.in";
-
-const LAST_MODIFIED = "2026-12-15";
+const LAST_MODIFIED = "2026-12-16";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/scenarios", "/compare", "/about", "/contact", "/privacy-policy", "/terms"].map(
-    (route) => ({
-      url: `${BASE_URL}${route}`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "weekly" as const,
-      priority: route === "" ? 1.0 : 0.8,
-    })
-  );
+  const staticRoutes = [
+    "",
+    "/scenarios",
+    "/compare",
+    "/salary",
+    "/guides",
+    "/about",
+    "/contact",
+    "/privacy-policy",
+    "/terms",
+  ].map((route) => ({
+    url: `${BASE_URL}${route}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "weekly" as const,
+    priority: route === "" ? 1.0 : 0.8,
+  }));
 
   const calcRoutes = CALCULATORS.map((c) => ({
     url: `${BASE_URL}/calculators/${c.slug}`,
@@ -38,5 +47,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...calcRoutes, ...scenarioRoutes, ...compareRoutes];
+  const salaryRoutes = SALARIES.map((s) => ({
+    url: `${BASE_URL}/salary/${s.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  const guideRoutes = GUIDES.map((g) => ({
+    url: `${BASE_URL}/guides/${g.slug}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...calcRoutes,
+    ...scenarioRoutes,
+    ...compareRoutes,
+    ...salaryRoutes,
+    ...guideRoutes,
+  ];
 }
