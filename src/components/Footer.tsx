@@ -7,7 +7,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
             <p className="text-base font-bold tracking-tight text-slate-900">
-              Sum<span className="text-emerald-700">ly</span>
+              Rupee<span className="text-emerald-700">Metric</span>
             </p>
             <p className="text-xs leading-relaxed text-slate-500">
               Independent financial calculators, pre-computed loan &amp; SIP schedules,
@@ -53,7 +53,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-stone-200 pt-6 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
-          <p>© 2026 Sumly. Educational estimates only — not financial advice.</p>
+          <p>© 2026 RupeeMetric. Educational estimates only — not financial advice.</p>
           <p>Client-side calculations · Zero data stored.</p>
         </div>
       </div>

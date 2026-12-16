@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Sumly",
-  description: "Get in touch with the Sumly team for feedback, corrections, or partnerships.",
+  title: "Contact Us | RupeeMetric",
+  description: "Get in touch with the RupeeMetric team for feedback, corrections, or partnerships.",
 };
 
 export default function ContactPage() {
@@ -14,7 +14,7 @@ export default function ContactPage() {
         partner with us? Reach out via email:
       </p>
       <div className="rounded-xl border border-slate-200 bg-white p-5 text-sm font-semibold text-slate-800">
-        Email: hello@sumly.co
+        Email: hello@rupeemetric.in
       </div>
     </div>
   );

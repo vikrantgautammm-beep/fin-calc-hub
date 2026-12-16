@@ -24,7 +24,7 @@ export async function generateMetadata({
   const sc = getScenarioBySlug(slug);
   if (!sc) return {};
   return {
-    title: `${sc.seoTitle} | Sumly`,
+    title: `${sc.seoTitle} | RupeeMetric`,
     description: sc.seoDescription,
   };
 }

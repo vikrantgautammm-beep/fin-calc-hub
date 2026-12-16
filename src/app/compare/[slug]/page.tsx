@@ -17,7 +17,7 @@ export async function generateMetadata({
   const cmp = getComparisonBySlug(slug);
   if (!cmp) return {};
   return {
-    title: `${cmp.seoTitle} | Sumly`,
+    title: `${cmp.seoTitle} | RupeeMetric`,
     description: cmp.seoDescription,
   };
 }

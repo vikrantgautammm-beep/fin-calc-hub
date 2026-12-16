@@ -3,7 +3,7 @@ import { CALCULATORS } from "@/data/calculators";
 import { SCENARIOS } from "@/data/scenarios";
 import { COMPARISONS } from "@/data/comparisons";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://fin-calc-hub-ten.vercel.app";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://rupeemetric.in";
 
 const LAST_MODIFIED = "2026-12-15";
 

@@ -28,7 +28,7 @@ export default function HomePage() {
             Plan your <span className="text-emerald-700">investments, loans &amp; taxes</span> in seconds.
           </h1>
           <p className="max-w-xl text-base leading-relaxed text-slate-600">
-            Sumly gives you instant, transparent calculators for SIPs, EMIs,
+            RupeeMetric gives you instant, transparent calculators for SIPs, EMIs,
             compound interest, GST, and creator/freelance rates — plus{" "}
             <strong className="font-semibold text-slate-900">{SCENARIOS.length} pre-calculated scenarios</strong>{" "}
             and unbiased side-by-side comparisons.

@@ -4,7 +4,7 @@ import { COMPARISONS } from "@/data/comparisons";
 import { AdSlot } from "@/components/AdSlot";
 
 export const metadata: Metadata = {
-  title: "Financial Comparisons — SIP vs FD, ETFs, Loans & Tax Regimes | Sumly",
+  title: "Financial Comparisons — SIP vs FD, ETFs, Loans & Tax Regimes | RupeeMetric",
   description:
     "Unbiased side-by-side comparisons of popular investments, loans, tax regimes, and career income models.",
 };

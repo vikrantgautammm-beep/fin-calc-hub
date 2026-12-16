@@ -25,7 +25,7 @@ export const CALCULATORS: CalculatorMeta[] = [
     badge: "Most Popular",
     description:
       "Calculate your Systematic Investment Plan (SIP) wealth gain, total invested amount, and year-by-year compounding growth.",
-    seoTitle: "SIP Calculator — Mutual Fund Return & Wealth Estimator | Sumly",
+    seoTitle: "SIP Calculator — Mutual Fund Return & Wealth Estimator | RupeeMetric",
     seoDescription:
       "Free SIP calculator to estimate mutual fund returns, total investment, and inflation-adjusted wealth with year-by-year breakdown.",
     formulaSummary:

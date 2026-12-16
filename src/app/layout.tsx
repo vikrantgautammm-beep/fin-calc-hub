@@ -4,7 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Sumly — Independent Financial Calculators & Comparisons",
+  title: "RupeeMetric — Independent Financial Calculators & Comparisons",
   description:
     "Precision interactive finance calculators (SIP, EMI, Compound Interest, Freelance Rate, GST, YouTube Revenue), 56+ pre-calculated scenarios, and side-by-side comparisons.",
   verification: {
