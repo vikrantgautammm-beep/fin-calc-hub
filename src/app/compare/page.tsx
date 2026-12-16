@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Financial Comparisons — SIP vs FD, ETFs, Loans & Tax Regimes | RupeeMetric",
   description:
     "Unbiased side-by-side comparisons of popular investments, loans, tax regimes, and career income models.",
+  alternates: { canonical: "/compare" },
 };
 
 export default function CompareIndexPage() {

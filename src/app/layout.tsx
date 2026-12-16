@@ -4,9 +4,51 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "RupeeMetric — Independent Financial Calculators & Comparisons",
+  metadataBase: new URL("https://www.rupeemetric.in"),
+  title: {
+    default: "RupeeMetric — Free Finance Calculators, SIP, EMI & Tax Comparisons",
+    template: "%s",
+  },
   description:
-    "Precision interactive finance calculators (SIP, EMI, Compound Interest, Freelance Rate, GST, YouTube Revenue), 56+ pre-calculated scenarios, and side-by-side comparisons.",
+    "Precision interactive finance calculators (SIP, Home Loan EMI, Compound Interest, Freelance Rate, GST, YouTube Revenue), 56+ pre-calculated scenarios, and unbiased financial comparisons.",
+  keywords: [
+    "SIP calculator",
+    "home loan EMI calculator",
+    "compound interest calculator",
+    "GST calculator",
+    "freelance hourly rate calculator",
+    "SIP vs FD",
+    "RupeeMetric",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://www.rupeemetric.in",
+    siteName: "RupeeMetric",
+    title: "RupeeMetric — Free Finance Calculators, SIP, EMI & Tax Comparisons",
+    description:
+      "Plan your investments, loans, and taxes in seconds with interactive calculators, 56+ pre-calculated scenarios, and side-by-side comparisons.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RupeeMetric — Free Finance Calculators & Comparisons",
+    description:
+      "Interactive SIP, EMI, Compound Interest, GST & Freelance calculators with year-by-year breakdowns.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   verification: {
     google: "mSGBVl29JFseVMbVRtWBStlqYAs9AR5YWHCbLJXE_s8",
   },

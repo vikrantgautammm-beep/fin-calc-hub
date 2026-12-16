@@ -26,6 +26,15 @@ export async function generateMetadata({
   return {
     title: `${sc.seoTitle} | RupeeMetric`,
     description: sc.seoDescription,
+    alternates: {
+      canonical: `/scenarios/${sc.slug}`,
+    },
+    openGraph: {
+      title: `${sc.seoTitle} | RupeeMetric`,
+      description: sc.seoDescription,
+      url: `https://www.rupeemetric.in/scenarios/${sc.slug}`,
+      type: "article",
+    },
   };
 }
 
@@ -54,8 +63,59 @@ export default async function ScenarioDetailPage({
       ? calculateEMI(sc.amount, sc.annualRate, sc.years)
       : calculateCompound(sc.initialPrincipal ?? 0, sc.amount, sc.annualRate, sc.years);
 
+  const scenarioFaqs =
+    "emi" in summary
+      ? [
+          {
+            q: `What is the monthly EMI for ${sc.title}?`,
+            a: `At ${sc.annualRate}% p.a., your monthly EMI is ${formatMoney(summary.emi, sc.currency)} for ${summary.months} months.`,
+          },
+          {
+            q: `How much total interest is paid on ${sc.title}?`,
+            a: `Total interest payable is ${formatMoney(summary.totalInterest, sc.currency)}, making the total repayment ${formatMoney(summary.totalPayment, sc.currency)}.`,
+          },
+        ]
+      : [
+          {
+            q: `What is the final maturity value for ${sc.title}?`,
+            a: `Investing ${formatMoney(sc.amount, sc.currency)} per month at ${sc.annualRate}% p.a. grows to ${formatMoney(summary.maturity, sc.currency)} in ${sc.years} years.`,
+          },
+          {
+            q: `How much total profit is gained in ${sc.title}?`,
+            a: `Out of ${formatMoney(summary.maturity, sc.currency)}, your total invested amount is ${formatMoney(summary.invested, sc.currency)} and your estimated wealth gain is ${formatMoney(summary.gain, sc.currency)}.`,
+          },
+        ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: scenarioFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.rupeemetric.in" },
+      { "@type": "ListItem", position: 2, name: "Scenarios", item: "https://www.rupeemetric.in/scenarios" },
+      { "@type": "ListItem", position: 3, name: sc.title, item: `https://www.rupeemetric.in/scenarios/${sc.slug}` },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <nav className="text-xs text-slate-500 flex items-center gap-2">
         <Link href="/" className="hover:text-emerald-700">Home</Link>
         <span>/</span>
@@ -137,6 +197,18 @@ export default async function ScenarioDetailPage({
       />
 
       <AdSlot slotName="in-content" />
+
+      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4">
+        <h2 className="text-lg font-bold text-slate-900">Key Questions Answered</h2>
+        <div className="divide-y divide-stone-100">
+          {scenarioFaqs.map((faq) => (
+            <div key={faq.q} className="py-3 first:pt-0 last:pb-0">
+              <h3 className="text-sm font-bold text-slate-900">{faq.q}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-slate-900">Related Scenarios</h2>

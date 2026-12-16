@@ -15,8 +15,26 @@ export default function HomePage() {
     SCENARIOS.find((s) => s.slug === "1000-monthly-investment-for-20-years"),
   ].filter(Boolean);
 
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "RupeeMetric",
+    url: "https://www.rupeemetric.in",
+    description:
+      "Free interactive finance calculators (SIP, EMI, Compound Interest, GST, Freelance Rate), pre-calculated scenarios, and financial comparisons.",
+    publisher: {
+      "@type": "Organization",
+      name: "RupeeMetric",
+      url: "https://www.rupeemetric.in",
+    },
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+      />
       {/* Editorial Hero + Live Interactive Widget */}
       <section className="grid gap-10 lg:grid-cols-12 lg:items-center border-b border-stone-200 pb-12">
         <div className="lg:col-span-7 space-y-5">

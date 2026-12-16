@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Pre-Calculated SIP, Loan EMI & Compound Interest Scenarios | RupeeMetric",
   description:
     "Browse 56+ pre-calculated SIP return tables, Home & Personal Loan EMI schedules, and global compound interest projections.",
+  alternates: { canonical: "/scenarios" },
 };
 
 export default function ScenariosIndexPage() {
