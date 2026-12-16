@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Sumly — Independent Financial Calculators & Comparisons",
   description:
     "Precision interactive finance calculators (SIP, EMI, Compound Interest, Freelance Rate, GST, YouTube Revenue), 56+ pre-calculated scenarios, and side-by-side comparisons.",
+  verification: {
+    google: "mSGBVl29JFseVMbVRtWBStlqYAs9AR5YWHCbLJXE_s8",
+  },
 };
 
 export default function RootLayout({
