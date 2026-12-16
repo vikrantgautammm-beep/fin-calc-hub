@@ -197,6 +197,88 @@ export const CALCULATORS: CalculatorMeta[] = [
       },
     ],
   },
+  {
+    slug: "income-tax-calculator",
+    title: "India Income Tax Calculator (New vs Old Regime)",
+    shortTitle: "Income Tax",
+    category: "Business & Tax",
+    badge: "FY 25-26",
+    description:
+      "Compare your exact tax liability and monthly in-hand salary under India's New Tax Regime vs Old Tax Regime.",
+    seoTitle: "Income Tax Calculator India — New vs Old Regime In-Hand Salary | RupeeMetric",
+    seoDescription:
+      "Calculate income tax, 87A rebate, 4% cess, and monthly in-hand take-home pay under New vs Old Tax Regime.",
+    formulaSummary:
+      "New Regime: ₹75,000 Standard Deduction + 0% up to ₹12L taxable (87A rebate) | Old Regime: ₹50,000 Std Deduction + 80C up to ₹1.5L",
+    faqs: [
+      {
+        q: "Is income up to ₹12 Lakh tax-free in the New Regime?",
+        a: "Yes, for salaried individuals, after the ₹75,000 standard deduction, income up to ₹12.75 Lakh has zero tax due to Section 87A rebate.",
+      },
+      {
+        q: "When is the Old Tax Regime still better?",
+        a: "Only if you claim large deductions (HRA + ₹2L Home Loan Interest + ₹1.5L 80C + 80D) totaling ₹4 Lakh or more.",
+      },
+    ],
+  },
+  {
+    slug: "fd-calculator",
+    title: "Fixed Deposit (FD) Maturity & Interest Calculator",
+    shortTitle: "FD Calculator",
+    category: "Investing",
+    badge: "Safe Returns",
+    description:
+      "Calculate exact Fixed Deposit maturity value and quarterly compounded interest earned across any bank tenure.",
+    seoTitle: "FD Calculator — Bank Fixed Deposit Maturity & Interest Estimator | RupeeMetric",
+    seoDescription:
+      "Free Fixed Deposit (FD) calculator using quarterly compounding to compute maturity amount and total interest earned.",
+    formulaSummary: "Maturity = P × (1 + r / 4)^(4 × t), compounded quarterly.",
+    faqs: [
+      {
+        q: "How do Indian banks compound Fixed Deposit interest?",
+        a: "Most Indian banks (SBI, HDFC, ICICI, Axis) compound Fixed Deposit interest quarterly (4 times a year).",
+      },
+    ],
+  },
+  {
+    slug: "lumpsum-calculator",
+    title: "Lump Sum Mutual Fund Return Calculator",
+    shortTitle: "Lump Sum",
+    category: "Investing",
+    badge: "Wealth",
+    description:
+      "Project how a one-time lump sum investment compounds over 1 to 30 years at your expected annual return rate.",
+    seoTitle: "Lump Sum Calculator — One-Time Mutual Fund Return Estimator | RupeeMetric",
+    seoDescription:
+      "Calculate future value and wealth gain on a one-time lump sum investment in mutual funds or index funds.",
+    formulaSummary: "FV = P × (1 + r)^t, where P is one-time investment and t is years.",
+    faqs: [
+      {
+        q: "Lump Sum vs SIP: which is better?",
+        a: "Lump sum works well when investing a windfall over 7+ years, while SIPs reduce timing risk for monthly income earners.",
+      },
+    ],
+  },
+  {
+    slug: "loan-prepayment-calculator",
+    title: "Home Loan Prepayment & Interest Savings Calculator",
+    shortTitle: "Loan Prepayment",
+    category: "Loans & Debt",
+    badge: "Save Lakhs",
+    description:
+      "See how paying just a little extra every month slashes years off your home loan and saves lakhs in bank interest.",
+    seoTitle: "Loan Prepayment Calculator — Save Interest & Reduce Tenure | RupeeMetric",
+    seoDescription:
+      "Calculate exact interest saved and months shaved off your home or personal loan by making extra monthly prepayments.",
+    formulaSummary:
+      "Simulated month-by-month amortization with extra principal payment applied directly to reduce balance.",
+    faqs: [
+      {
+        q: "Is there a penalty for floating-rate home loan prepayment in India?",
+        a: "No. RBI rules prohibit banks and HFCs from charging prepayment penalties on floating-rate home loans for individual borrowers.",
+      },
+    ],
+  },
 ];
 
 export function getCalculatorBySlug(slug: string): CalculatorMeta | undefined {

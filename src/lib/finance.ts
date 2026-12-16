@@ -112,3 +112,104 @@ export function calculateCompound(
     schedule,
   };
 }
+
+export function calculateFD(principal: number, annualRate: number, years: number) {
+  const n = 4; // quarterly compounding (standard Indian bank FD)
+  const maturity = principal * Math.pow(1 + annualRate / 100 / n, n * years);
+  return {
+    invested: Math.round(principal),
+    maturity: Math.round(maturity),
+    gain: Math.round(maturity - principal),
+  };
+}
+
+export function calculateLumpsum(principal: number, annualRate: number, years: number) {
+  const maturity = principal * Math.pow(1 + annualRate / 100, years);
+  return {
+    invested: Math.round(principal),
+    maturity: Math.round(maturity),
+    gain: Math.round(maturity - principal),
+  };
+}
+
+export function calculateNewRegimeTax(annualIncome: number) {
+  // FY 2025-26 New Tax Regime (salaried standard deduction ₹75,000)
+  const taxable = Math.max(0, annualIncome - 75000);
+  const slabs = [
+    { limit: 400000, rate: 0 },
+    { limit: 800000, rate: 0.05 },
+    { limit: 1200000, rate: 0.1 },
+    { limit: 1600000, rate: 0.15 },
+    { limit: 2000000, rate: 0.2 },
+    { limit: 2400000, rate: 0.25 },
+    { limit: Infinity, rate: 0.3 },
+  ];
+  let tax = 0;
+  let prev = 0;
+  for (const s of slabs) {
+    if (taxable > prev) {
+      tax += (Math.min(taxable, s.limit) - prev) * s.rate;
+      prev = s.limit;
+    }
+  }
+  // Rebate u/s 87A if taxable income <= 12,00,000
+  if (taxable <= 1200000) tax = 0;
+  const cess = tax * 0.04;
+  const totalTax = Math.round(tax + cess);
+  return {
+    taxable: Math.round(taxable),
+    totalTax,
+    inHandAnnual: Math.round(annualIncome - totalTax),
+    inHandMonthly: Math.round((annualIncome - totalTax) / 12),
+  };
+}
+
+export function calculateOldRegimeTax(annualIncome: number, deductions80C: number) {
+  const taxable = Math.max(0, annualIncome - 50000 - Math.min(150000, deductions80C));
+  let tax = 0;
+  if (taxable > 1000000) {
+    tax += (taxable - 1000000) * 0.3 + 112500;
+  } else if (taxable > 500000) {
+    tax += (taxable - 500000) * 0.2 + 12500;
+  } else if (taxable > 250000) {
+    tax += (taxable - 250000) * 0.05;
+  }
+  if (taxable <= 500000) tax = 0;
+  const totalTax = Math.round(tax * 1.04);
+  return {
+    taxable: Math.round(taxable),
+    totalTax,
+    inHandAnnual: Math.round(annualIncome - totalTax),
+    inHandMonthly: Math.round((annualIncome - totalTax) / 12),
+  };
+}
+
+export function calculatePrepaymentSavings(
+  principal: number,
+  annualRate: number,
+  years: number,
+  extraMonthly: number
+) {
+  const base = calculateEMI(principal, annualRate, years);
+  const r = annualRate / 100 / 12;
+  let balance = principal;
+  let monthsWithExtra = 0;
+  let totalInterestWithExtra = 0;
+
+  while (balance > 0.5 && monthsWithExtra < years * 12) {
+    const interest = balance * r;
+    const payment = Math.min(balance + interest, base.emi + extraMonthly);
+    balance = balance + interest - payment;
+    totalInterestWithExtra += interest;
+    monthsWithExtra++;
+  }
+
+  return {
+    baseEmi: base.emi,
+    baseInterest: base.totalInterest,
+    newInterest: Math.round(totalInterestWithExtra),
+    interestSaved: Math.max(0, Math.round(base.totalInterest - totalInterestWithExtra)),
+    monthsSaved: Math.max(0, base.months - monthsWithExtra),
+    newMonths: monthsWithExtra,
+  };
+}

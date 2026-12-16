@@ -4,6 +4,11 @@ import { useMemo, useState } from "react";
 import {
   calculateCompound,
   calculateEMI,
+  calculateFD,
+  calculateLumpsum,
+  calculateNewRegimeTax,
+  calculateOldRegimeTax,
+  calculatePrepaymentSavings,
   calculateSIP,
   CurrencyCode,
   formatMoney,
@@ -102,8 +107,12 @@ export function InteractiveCalculator({
   // Shared numeric states tailored per calculator
   const [amount, setAmount] = useState<number>(
     initialAmount ??
-      (slug === "emi-calculator"
+      (slug === "emi-calculator" || slug === "loan-prepayment-calculator"
         ? 2500000
+        : slug === "income-tax-calculator"
+        ? 1500000
+        : slug === "fd-calculator" || slug === "lumpsum-calculator"
+        ? 500000
         : slug === "freelance-rate-calculator"
         ? 1200000
         : slug === "profit-margin-calculator"
@@ -120,16 +129,20 @@ export function InteractiveCalculator({
     initialPrincipal ??
       (slug === "profit-margin-calculator"
         ? 3000
-        : slug === "freelance-rate-calculator"
+        : slug === "freelance-rate-calculator" || slug === "income-tax-calculator"
         ? 150000
+        : slug === "loan-prepayment-calculator"
+        ? 5000
         : slug === "youtube-earnings-calculator"
         ? 2.5
         : 50000)
   );
   const [rate, setRate] = useState<number>(
     initialRate ??
-      (slug === "emi-calculator"
+      (slug === "emi-calculator" || slug === "loan-prepayment-calculator"
         ? 8.75
+        : slug === "fd-calculator"
+        ? 7.1
         : slug === "gst-vat-calculator"
         ? 18
         : slug === "freelance-rate-calculator"
@@ -467,6 +480,95 @@ export function InteractiveCalculator({
                   <StatCard label="Daily Est. Revenue" value={formatMoney((amount / 1000) * secondary, currency)} />
                   <StatCard label="Monthly Est. Revenue" value={formatMoney(monthlyRev, currency)} accent="emerald" />
                   <StatCard label="Yearly Est. Revenue" value={formatMoney(monthlyRev * 12, currency)} accent="blue" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "income-tax-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="Annual Gross Income" value={amount} onChange={setAmount} min={300000} max={10000000} step={50000} suffix={formatMoney(amount, currency)} />
+            <InputField label="80C / Other Deductions (Old Regime)" value={secondary} onChange={setSecondary} min={0} max={500000} step={10000} suffix={formatMoney(secondary, currency)} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const newReg = calculateNewRegimeTax(amount);
+              const oldReg = calculateOldRegimeTax(amount, secondary);
+              return (
+                <>
+                  <StatCard label="New Regime Tax" value={formatMoney(newReg.totalTax, currency)} accent="emerald" />
+                  <StatCard label="Old Regime Tax" value={formatMoney(oldReg.totalTax, currency)} accent="amber" />
+                  <StatCard label="New Regime Monthly In-Hand" value={formatMoney(newReg.inHandMonthly, currency)} accent="blue" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "fd-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="FD Deposit Amount" value={amount} onChange={setAmount} min={10000} max={10000000} step={10000} suffix={formatMoney(amount, currency)} />
+            <InputField label="Interest Rate (% p.a.)" value={rate} onChange={setRate} min={3} max={10} step={0.1} suffix={`${rate}%`} />
+            <InputField label="Tenure (Years)" value={years} onChange={setYears} min={1} max={15} step={1} suffix={`${years} Yrs`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const fd = calculateFD(amount, rate, years);
+              return (
+                <>
+                  <StatCard label="Deposited Amount" value={formatMoney(fd.invested, currency)} />
+                  <StatCard label="Interest Earned" value={formatMoney(fd.gain, currency)} accent="blue" />
+                  <StatCard label="FD Maturity Value" value={formatMoney(fd.maturity, currency)} accent="emerald" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "lumpsum-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="One-Time Investment" value={amount} onChange={setAmount} min={10000} max={10000000} step={10000} suffix={formatMoney(amount, currency)} />
+            <InputField label="Expected Return (% p.a.)" value={rate} onChange={setRate} min={4} max={25} step={0.5} suffix={`${rate}%`} />
+            <InputField label="Investment Period (Years)" value={years} onChange={setYears} min={1} max={30} step={1} suffix={`${years} Yrs`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const lump = calculateLumpsum(amount, rate, years);
+              return (
+                <>
+                  <StatCard label="Invested Amount" value={formatMoney(lump.invested, currency)} />
+                  <StatCard label="Wealth Gain" value={formatMoney(lump.gain, currency)} accent="blue" />
+                  <StatCard label="Maturity Value" value={formatMoney(lump.maturity, currency)} accent="emerald" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "loan-prepayment-calculator" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="Loan Principal" value={amount} onChange={setAmount} min={100000} max={20000000} step={100000} suffix={formatMoney(amount, currency)} />
+            <InputField label="Interest Rate (% p.a.)" value={rate} onChange={setRate} min={6} max={18} step={0.25} suffix={`${rate}%`} />
+            <InputField label="Loan Tenure (Years)" value={years} onChange={setYears} min={3} max={30} step={1} suffix={`${years} Yrs`} />
+            <InputField label="Extra Monthly Prepayment" value={secondary} onChange={setSecondary} min={0} max={100000} step={1000} suffix={formatMoney(secondary, currency)} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const prepay = calculatePrepaymentSavings(amount, rate, years, secondary);
+              return (
+                <>
+                  <StatCard label="Regular Monthly EMI" value={formatMoney(prepay.baseEmi, currency)} />
+                  <StatCard label="Total Interest Saved" value={formatMoney(prepay.interestSaved, currency)} accent="emerald" />
+                  <StatCard label="Months Saved" value={`${prepay.monthsSaved} mos`} accent="blue" />
                 </>
               );
             })()}

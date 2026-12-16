@@ -5,6 +5,8 @@ import { getScenarioBySlug, SCENARIOS } from "@/data/scenarios";
 import {
   calculateCompound,
   calculateEMI,
+  calculateFD,
+  calculateLumpsum,
   calculateSIP,
   formatMoney,
 } from "@/lib/finance";
@@ -52,6 +54,10 @@ export default async function ScenarioDetailPage({
       ? "sip-calculator"
       : sc.type === "emi"
       ? "emi-calculator"
+      : sc.type === "fd"
+      ? "fd-calculator"
+      : sc.type === "lumpsum"
+      ? "lumpsum-calculator"
       : "compound-interest-calculator";
 
   const related = SCENARIOS.filter((s) => s.type === sc.type && s.slug !== sc.slug).slice(0, 6);
@@ -61,6 +67,10 @@ export default async function ScenarioDetailPage({
       ? calculateSIP(sc.amount, sc.annualRate, sc.years)
       : sc.type === "emi"
       ? calculateEMI(sc.amount, sc.annualRate, sc.years)
+      : sc.type === "fd"
+      ? calculateFD(sc.amount, sc.annualRate, sc.years)
+      : sc.type === "lumpsum"
+      ? calculateLumpsum(sc.amount, sc.annualRate, sc.years)
       : calculateCompound(sc.initialPrincipal ?? 0, sc.amount, sc.annualRate, sc.years);
 
   const scenarioFaqs =
@@ -78,7 +88,7 @@ export default async function ScenarioDetailPage({
       : [
           {
             q: `What is the final maturity value for ${sc.title}?`,
-            a: `Investing ${formatMoney(sc.amount, sc.currency)} per month at ${sc.annualRate}% p.a. grows to ${formatMoney(summary.maturity, sc.currency)} in ${sc.years} years.`,
+            a: `Investing ${formatMoney(sc.amount, sc.currency)} at ${sc.annualRate}% p.a. grows to ${formatMoney(summary.maturity, sc.currency)} in ${sc.years} years.`,
           },
           {
             q: `How much total profit is gained in ${sc.title}?`,
