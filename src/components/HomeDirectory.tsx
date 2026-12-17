@@ -213,19 +213,19 @@ export function HomeCalculatorExplorer({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search SIP, EMI, GST, YouTube, FD..."
-            className="w-full sm:w-64 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
+            className="w-full sm:w-64 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20"
           />
         </div>
       </div>
 
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setCategory(cat)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
               category === cat
                 ? "bg-slate-950 text-white"
                 : "border border-stone-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-950"

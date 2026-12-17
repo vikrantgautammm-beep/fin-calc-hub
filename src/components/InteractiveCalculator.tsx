@@ -48,12 +48,13 @@ function InputField({
       </div>
       <input
         type="number"
+        inputMode="decimal"
         value={Number.isNaN(value) ? "" : value}
         min={min}
         max={max}
         step={step}
         onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+        className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-base sm:text-sm font-semibold text-slate-900 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
       />
       {max !== undefined && (
         <input
@@ -180,7 +181,7 @@ export function InteractiveCalculator({
           <button
             type="button"
             onClick={handleCopyLink}
-            className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-emerald-700 hover:text-emerald-800 transition-colors"
+            className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-emerald-700 hover:text-emerald-800 active:scale-95 transition-all"
           >
             {copied ? "Link Copied ✓" : "Share Link"}
           </button>
@@ -190,7 +191,7 @@ export function InteractiveCalculator({
                 key={c}
                 type="button"
                 onClick={() => setCurrency(c)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`rounded-lg px-3 py-2 text-xs font-semibold active:scale-95 transition-all ${
                   currency === c
                     ? "bg-emerald-700 text-white"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
