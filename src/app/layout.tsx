@@ -55,6 +55,14 @@ export const metadata: Metadata = {
   verification: {
     google: "mSGBVl29JFseVMbVRtWBStlqYAs9AR5YWHCbLJXE_s8",
   },
+  icons: {
+    icon: [
+      { url: "/icon", sizes: "96x96", type: "image/png" },
+      { url: "/logo.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon",
+    apple: "/icon",
+  },
   other: {
     "google-adsense-account": "ca-pub-9563813871908908",
   },
