@@ -23,7 +23,7 @@ export async function generateMetadata({
     openGraph: {
       title: g.seoTitle,
       description: g.seoDescription,
-      url: `https://www.rupeemetric.in/guides/${g.slug}`,
+      url: `https://rupeemetric.in/guides/${g.slug}`,
       type: "article",
     },
   };
@@ -46,16 +46,16 @@ export default async function GuideDetailPage({
     headline: g.title,
     description: g.seoDescription,
     author: { "@type": "Organization", name: "RupeeMetric" },
-    publisher: { "@type": "Organization", name: "RupeeMetric", url: "https://www.rupeemetric.in" },
+    publisher: { "@type": "Organization", name: "RupeeMetric", url: "https://rupeemetric.in" },
   };
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.rupeemetric.in" },
-      { "@type": "ListItem", position: 2, name: "Guides", item: "https://www.rupeemetric.in/guides" },
-      { "@type": "ListItem", position: 3, name: g.title, item: `https://www.rupeemetric.in/guides/${g.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://rupeemetric.in" },
+      { "@type": "ListItem", position: 2, name: "Guides", item: "https://rupeemetric.in/guides" },
+      { "@type": "ListItem", position: 3, name: g.title, item: `https://rupeemetric.in/guides/${g.slug}` },
     ],
   };
 

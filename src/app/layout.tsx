@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.rupeemetric.in"),
+  metadataBase: new URL("https://rupeemetric.in"),
   title: {
     default: "RupeeMetric — Free Finance Calculators, SIP, EMI & Tax Comparisons",
     template: "%s",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.rupeemetric.in",
+    url: "https://rupeemetric.in",
     siteName: "RupeeMetric",
     title: "RupeeMetric — Free Finance Calculators, SIP, EMI & Tax Comparisons",
     description:

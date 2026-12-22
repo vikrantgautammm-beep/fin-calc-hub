@@ -81,7 +81,7 @@ export async function generateMetadata({
     openGraph: {
       title: dynamicTitle,
       description: dynamicDescription,
-      url: `https://www.rupeemetric.in/scenarios/${sc.slug}`,
+      url: `https://rupeemetric.in/scenarios/${sc.slug}`,
       type: "article",
     },
   };
@@ -157,9 +157,9 @@ export default async function ScenarioDetailPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.rupeemetric.in" },
-      { "@type": "ListItem", position: 2, name: "Scenarios", item: "https://www.rupeemetric.in/scenarios" },
-      { "@type": "ListItem", position: 3, name: sc.title, item: `https://www.rupeemetric.in/scenarios/${sc.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://rupeemetric.in" },
+      { "@type": "ListItem", position: 2, name: "Scenarios", item: "https://rupeemetric.in/scenarios" },
+      { "@type": "ListItem", position: 3, name: sc.title, item: `https://rupeemetric.in/scenarios/${sc.slug}` },
     ],
   };
 

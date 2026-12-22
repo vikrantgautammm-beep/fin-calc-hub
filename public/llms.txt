@@ -1,23 +1,23 @@
-# RupeeMetric (https://www.rupeemetric.in)
+# RupeeMetric (https://rupeemetric.in)
 > Independent personal finance calculators, pre-calculated investment & loan scenarios, in-hand salary breakdowns, and side-by-side financial comparisons.
 
 ## Core Tools
-- SIP & Mutual Fund Return Calculator: https://www.rupeemetric.in/calculators/sip-calculator
-- Home & Personal Loan EMI Calculator: https://www.rupeemetric.in/calculators/emi-calculator
-- India Income Tax Calculator (New vs Old Regime FY 2025-26): https://www.rupeemetric.in/calculators/income-tax-calculator
-- Fixed Deposit (FD) Calculator: https://www.rupeemetric.in/calculators/fd-calculator
-- Lump Sum Mutual Fund Calculator: https://www.rupeemetric.in/calculators/lumpsum-calculator
-- Home Loan Prepayment Savings Calculator: https://www.rupeemetric.in/calculators/loan-prepayment-calculator
-- Compound Interest Calculator: https://www.rupeemetric.in/calculators/compound-interest-calculator
-- Freelance Hourly Rate Calculator: https://www.rupeemetric.in/calculators/freelance-rate-calculator
-- Profit Margin & Markup Calculator: https://www.rupeemetric.in/calculators/profit-margin-calculator
-- GST & VAT Calculator: https://www.rupeemetric.in/calculators/gst-vat-calculator
-- Salary to Hourly Converter: https://www.rupeemetric.in/calculators/salary-to-hourly-calculator
-- YouTube AdSense Revenue Estimator: https://www.rupeemetric.in/calculators/youtube-earnings-calculator
+- SIP & Mutual Fund Return Calculator: https://rupeemetric.in/calculators/sip-calculator
+- Home & Personal Loan EMI Calculator: https://rupeemetric.in/calculators/emi-calculator
+- India Income Tax Calculator (New vs Old Regime FY 2025-26): https://rupeemetric.in/calculators/income-tax-calculator
+- Fixed Deposit (FD) Calculator: https://rupeemetric.in/calculators/fd-calculator
+- Lump Sum Mutual Fund Calculator: https://rupeemetric.in/calculators/lumpsum-calculator
+- Home Loan Prepayment Savings Calculator: https://rupeemetric.in/calculators/loan-prepayment-calculator
+- Compound Interest Calculator: https://rupeemetric.in/calculators/compound-interest-calculator
+- Freelance Hourly Rate Calculator: https://rupeemetric.in/calculators/freelance-rate-calculator
+- Profit Margin & Markup Calculator: https://rupeemetric.in/calculators/profit-margin-calculator
+- GST & VAT Calculator: https://rupeemetric.in/calculators/gst-vat-calculator
+- Salary to Hourly Converter: https://rupeemetric.in/calculators/salary-to-hourly-calculator
+- YouTube AdSense Revenue Estimator: https://rupeemetric.in/calculators/youtube-earnings-calculator
 
 ## Programmatic Directories
-- 975+ Pre-Calculated SIP, Bank Home/Car/Personal Loan EMI, FD & Lump Sum Scenarios: https://www.rupeemetric.in/scenarios
-- 45 CTC to In-Hand Salary Breakdowns (3 LPA to 100 LPA): https://www.rupeemetric.in/salary
-- 20 Side-by-Side Financial Comparisons: https://www.rupeemetric.in/compare
-- 6 Practical Money & Tax Guides: https://www.rupeemetric.in/guides
-- Sitemap: https://www.rupeemetric.in/sitemap.xml
+- 975+ Pre-Calculated SIP, Bank Home/Car/Personal Loan EMI, FD & Lump Sum Scenarios: https://rupeemetric.in/scenarios
+- 45 CTC to In-Hand Salary Breakdowns (3 LPA to 100 LPA): https://rupeemetric.in/salary
+- 20 Side-by-Side Financial Comparisons: https://rupeemetric.in/compare
+- 6 Practical Money & Tax Guides: https://rupeemetric.in/guides
+- Sitemap: https://rupeemetric.in/sitemap.xml

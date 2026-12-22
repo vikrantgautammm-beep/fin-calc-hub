@@ -38,7 +38,7 @@ export async function generateMetadata({
     openGraph: {
       title: dynamicTitle,
       description: dynamicDescription,
-      url: `https://www.rupeemetric.in/salary/${sal.slug}`,
+      url: `https://rupeemetric.in/salary/${sal.slug}`,
       type: "article",
     },
   };
@@ -85,9 +85,9 @@ export default async function SalaryDetailPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.rupeemetric.in" },
-      { "@type": "ListItem", position: 2, name: "In-Hand Salary", item: "https://www.rupeemetric.in/salary" },
-      { "@type": "ListItem", position: 3, name: `${sal.lpa} LPA`, item: `https://www.rupeemetric.in/salary/${sal.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://rupeemetric.in" },
+      { "@type": "ListItem", position: 2, name: "In-Hand Salary", item: "https://rupeemetric.in/salary" },
+      { "@type": "ListItem", position: 3, name: `${sal.lpa} LPA`, item: `https://rupeemetric.in/salary/${sal.slug}` },
     ],
   };
 

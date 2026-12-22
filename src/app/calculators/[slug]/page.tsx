@@ -27,7 +27,7 @@ export async function generateMetadata({
     openGraph: {
       title: calc.seoTitle,
       description: calc.seoDescription,
-      url: `https://www.rupeemetric.in/calculators/${calc.slug}`,
+      url: `https://rupeemetric.in/calculators/${calc.slug}`,
       type: "website",
     },
   };
@@ -70,7 +70,7 @@ export default async function CalculatorPage({
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: calc.title,
-    url: `https://www.rupeemetric.in/calculators/${calc.slug}`,
+    url: `https://rupeemetric.in/calculators/${calc.slug}`,
     applicationCategory: "FinanceApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,
@@ -86,8 +86,8 @@ export default async function CalculatorPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.rupeemetric.in" },
-      { "@type": "ListItem", position: 2, name: calc.shortTitle, item: `https://www.rupeemetric.in/calculators/${calc.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://rupeemetric.in" },
+      { "@type": "ListItem", position: 2, name: calc.shortTitle, item: `https://rupeemetric.in/calculators/${calc.slug}` },
     ],
   };
 

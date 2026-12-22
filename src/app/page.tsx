@@ -21,15 +21,15 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "RupeeMetric",
-    url: "https://www.rupeemetric.in",
+    url: "https://rupeemetric.in",
     inLanguage: "en-IN",
     description:
       "Free interactive finance calculators (SIP, EMI, Compound Interest, GST, Freelance Rate), pre-calculated scenarios, and financial comparisons.",
     publisher: {
       "@type": "Organization",
       name: "RupeeMetric",
-      url: "https://www.rupeemetric.in",
-      logo: "https://www.rupeemetric.in/icon-192.png",
+      url: "https://rupeemetric.in",
+      logo: "https://rupeemetric.in/icon-192.png",
     },
   };
 

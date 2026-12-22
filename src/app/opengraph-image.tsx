@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
             color: "#065F46",
           }}
         >
-          <span>www.rupeemetric.in</span>
+          <span>rupeemetric.in</span>
           <span>100% Free · Client-Side Math</span>
         </div>
       </div>

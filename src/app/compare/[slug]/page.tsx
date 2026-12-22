@@ -25,7 +25,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${cmp.seoTitle} | RupeeMetric`,
       description: cmp.seoDescription,
-      url: `https://www.rupeemetric.in/compare/${cmp.slug}`,
+      url: `https://rupeemetric.in/compare/${cmp.slug}`,
       type: "article",
     },
   };
@@ -48,16 +48,16 @@ export default async function ComparisonDetailPage({
     headline: cmp.title,
     description: cmp.seoDescription,
     author: { "@type": "Organization", name: "RupeeMetric" },
-    publisher: { "@type": "Organization", name: "RupeeMetric", url: "https://www.rupeemetric.in" },
+    publisher: { "@type": "Organization", name: "RupeeMetric", url: "https://rupeemetric.in" },
   };
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.rupeemetric.in" },
-      { "@type": "ListItem", position: 2, name: "Compare", item: "https://www.rupeemetric.in/compare" },
-      { "@type": "ListItem", position: 3, name: cmp.title, item: `https://www.rupeemetric.in/compare/${cmp.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://rupeemetric.in" },
+      { "@type": "ListItem", position: 2, name: "Compare", item: "https://rupeemetric.in/compare" },
+      { "@type": "ListItem", position: 3, name: cmp.title, item: `https://rupeemetric.in/compare/${cmp.slug}` },
     ],
   };
 
