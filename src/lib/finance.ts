@@ -213,3 +213,56 @@ export function calculatePrepaymentSavings(
     newMonths: monthsWithExtra,
   };
 }
+
+export function calculateRD(monthlyDeposit: number, annualRate: number, years: number) {
+  // Post Office / Indian Bank RD: quarterly compounding on each monthly deposit
+  const months = Math.max(1, Math.round(years * 12));
+  const r = annualRate / 100 / 4;
+  let maturity = 0;
+  for (let i = 1; i <= months; i++) {
+    const quartersRemaining = (months - i + 1) / 3;
+    maturity += monthlyDeposit * Math.pow(1 + r, quartersRemaining);
+  }
+  const invested = monthlyDeposit * months;
+  return {
+    invested: Math.round(invested),
+    maturity: Math.round(maturity),
+    gain: Math.round(maturity - invested),
+  };
+}
+
+export function calculatePPF(yearlyDeposit: number, annualRate = 7.1, years = 15) {
+  let balance = 0;
+  const r = annualRate / 100;
+  for (let y = 1; y <= years; y++) {
+    balance = (balance + yearlyDeposit) * (1 + r);
+  }
+  const invested = yearlyDeposit * years;
+  return {
+    invested: Math.round(invested),
+    maturity: Math.round(balance),
+    gain: Math.round(balance - invested),
+  };
+}
+
+export function calculateMIS(deposit: number, annualRate = 7.4) {
+  const monthlyIncome = (deposit * (annualRate / 100)) / 12;
+  const yearlyIncome = deposit * (annualRate / 100);
+  return {
+    deposit: Math.round(deposit),
+    monthlyIncome: Math.round(monthlyIncome),
+    yearlyIncome: Math.round(yearlyIncome),
+    fiveYearInterest: Math.round(yearlyIncome * 5),
+  };
+}
+
+export function calculateSCSS(deposit: number, annualRate = 8.2) {
+  const quarterlyIncome = (deposit * (annualRate / 100)) / 4;
+  const yearlyIncome = deposit * (annualRate / 100);
+  return {
+    deposit: Math.round(deposit),
+    quarterlyIncome: Math.round(quarterlyIncome),
+    yearlyIncome: Math.round(yearlyIncome),
+    fiveYearInterest: Math.round(yearlyIncome * 5),
+  };
+}

@@ -6,9 +6,13 @@ import {
   calculateEMI,
   calculateFD,
   calculateLumpsum,
+  calculateMIS,
   calculateNewRegimeTax,
   calculateOldRegimeTax,
+  calculatePPF,
   calculatePrepaymentSavings,
+  calculateRD,
+  calculateSCSS,
   calculateSIP,
   CurrencyCode,
   formatMoney,
@@ -601,6 +605,92 @@ export function InteractiveCalculator({
                   <StatCard label="Regular Monthly EMI" value={formatMoney(prepay.baseEmi, currency)} />
                   <StatCard label="Total Interest Saved" value={formatMoney(prepay.interestSaved, currency)} accent="emerald" />
                   <StatCard label="Months Saved" value={`${prepay.monthsSaved} mos`} accent="blue" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "rd" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="Monthly RD Deposit" value={amount} onChange={setAmount} min={500} max={100000} step={500} suffix={formatMoney(amount, currency)} />
+            <InputField label="Interest Rate (% p.a.)" value={rate} onChange={setRate} min={4} max={10} step={0.1} suffix={`${rate}%`} />
+            <InputField label="Tenure (Years)" value={years} onChange={setYears} min={1} max={10} step={1} suffix={`${years} Yrs`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const rd = calculateRD(amount, rate, years);
+              return (
+                <>
+                  <StatCard label="Total Deposited" value={formatMoney(rd.invested, currency)} />
+                  <StatCard label="Interest Earned" value={formatMoney(rd.gain, currency)} accent="blue" />
+                  <StatCard label="RD Maturity Value" value={formatMoney(rd.maturity, currency)} accent="emerald" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "ppf" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="Yearly Deposit" value={amount} onChange={setAmount} min={500} max={150000} step={5000} suffix={formatMoney(amount, currency)} />
+            <InputField label="Interest Rate (% p.a.)" value={rate} onChange={setRate} min={5} max={10} step={0.1} suffix={`${rate}%`} />
+            <InputField label="Investment Period (Years)" value={years} onChange={setYears} min={15} max={30} step={1} suffix={`${years} Yrs`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const ppf = calculatePPF(amount, rate, years);
+              return (
+                <>
+                  <StatCard label="Total Deposited" value={formatMoney(ppf.invested, currency)} />
+                  <StatCard label="Tax-Free Interest" value={formatMoney(ppf.gain, currency)} accent="blue" />
+                  <StatCard label="Tax-Free Maturity" value={formatMoney(ppf.maturity, currency)} accent="emerald" />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "mis" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="One-Time MIS Deposit (Max ₹9L Single)" value={amount} onChange={setAmount} min={10000} max={1500000} step={10000} suffix={formatMoney(amount, currency)} />
+            <InputField label="Interest Rate (% p.a.)" value={rate} onChange={setRate} min={5} max={10} step={0.1} suffix={`${rate}%`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const mis = calculateMIS(amount, rate);
+              return (
+                <>
+                  <StatCard label="Monthly Income Payout" value={formatMoney(mis.monthlyIncome, currency)} accent="emerald" />
+                  <StatCard label="Yearly Income" value={formatMoney(mis.yearlyIncome, currency)} accent="blue" />
+                  <StatCard label="5-Year Total Interest" value={formatMoney(mis.fiveYearInterest, currency)} />
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {slug === "scss" && (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-5">
+            <InputField label="SCSS Deposit (Max ₹30L)" value={amount} onChange={setAmount} min={10000} max={3000000} step={50000} suffix={formatMoney(amount, currency)} />
+            <InputField label="Interest Rate (% p.a.)" value={rate} onChange={setRate} min={5} max={10} step={0.1} suffix={`${rate}%`} />
+          </div>
+          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-3 self-start">
+            {(() => {
+              const scss = calculateSCSS(amount, rate);
+              return (
+                <>
+                  <StatCard label="Quarterly Payout" value={formatMoney(scss.quarterlyIncome, currency)} accent="emerald" />
+                  <StatCard label="Yearly Interest" value={formatMoney(scss.yearlyIncome, currency)} accent="blue" />
+                  <StatCard label="5-Year Total Interest" value={formatMoney(scss.fiveYearInterest, currency)} />
                 </>
               );
             })()}

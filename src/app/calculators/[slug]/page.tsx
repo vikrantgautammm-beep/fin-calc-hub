@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CALCULATORS, getCalculatorBySlug } from "@/data/calculators";
+import { SCENARIOS } from "@/data/scenarios";
 import { InteractiveCalculator } from "@/components/InteractiveCalculator";
 import { AdSlot } from "@/components/AdSlot";
 
@@ -41,7 +42,19 @@ export default async function CalculatorPage({
   const calc = getCalculatorBySlug(slug);
   if (!calc) notFound();
 
-  const others = CALCULATORS.filter((c) => c.slug !== calc.slug).slice(0, 4);
+  const others = CALCULATORS.filter((c) => c.slug !== calc.slug).slice(0, 6);
+  const modeSlug =
+    calc.calcMode === "fd"
+      ? "fd-calculator"
+      : calc.calcMode === "emi"
+      ? "emi-calculator"
+      : calc.calcMode ?? calc.slug;
+
+  const bankScenarios = calc.bankSlug
+    ? SCENARIOS.filter((s) =>
+        s.slug.startsWith(`${calc.bankSlug}-${calc.calcMode === "emi" ? "home-loan" : "fd"}-`)
+      ).slice(0, 12)
+    : [];
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -115,7 +128,31 @@ export default async function CalculatorPage({
 
       <AdSlot slotName="top-banner" />
 
-      <InteractiveCalculator slug={calc.slug} />
+      <InteractiveCalculator
+        slug={modeSlug}
+        initialAmount={calc.defaultAmount}
+        initialRate={calc.defaultRate}
+        initialYears={calc.defaultYears}
+      />
+
+      {bankScenarios.length > 0 && (
+        <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4">
+          <h2 className="text-lg font-bold text-slate-900">
+            Popular {calc.shortTitle} Scenarios
+          </h2>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {bankScenarios.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/scenarios/${s.slug}`}
+                className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs font-semibold text-slate-800 hover:border-emerald-700 hover:text-emerald-800 transition-colors"
+              >
+                {s.title} →
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
