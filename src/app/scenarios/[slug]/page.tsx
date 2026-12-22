@@ -25,15 +25,62 @@ export async function generateMetadata({
   const { slug } = await params;
   const sc = getScenarioBySlug(slug);
   if (!sc) return {};
+
+  const yearLabel = sc.years === 1 ? "1 Year" : `${sc.years} Years`;
+  const res =
+    sc.type === "sip"
+      ? calculateSIP(sc.amount, sc.annualRate, sc.years)
+      : sc.type === "emi"
+      ? calculateEMI(sc.amount, sc.annualRate, sc.years)
+      : sc.type === "fd"
+      ? calculateFD(sc.amount, sc.annualRate, sc.years)
+      : sc.type === "lumpsum"
+      ? calculateLumpsum(sc.amount, sc.annualRate, sc.years)
+      : calculateCompound(sc.initialPrincipal ?? 0, sc.amount, sc.annualRate, sc.years);
+
+  let dynamicTitle = `${sc.seoTitle} | RupeeMetric`;
+  let dynamicDescription = sc.seoDescription;
+
+  if ("emi" in res) {
+    const emiStr = formatMoney(res.emi, sc.currency);
+    const intStr = formatMoney(res.totalInterest, sc.currency);
+    const totStr = formatMoney(res.totalPayment, sc.currency);
+    dynamicTitle = `${sc.title}: ${emiStr}/mo EMI @ ${sc.annualRate}% (2026) | RupeeMetric`;
+    dynamicDescription = `Monthly EMI is ${emiStr} for ${yearLabel} at ${sc.annualRate}% p.a. Total interest payable: ${intStr} (Total repayment: ${totStr}). Compare rates & prepayment savings.`;
+  } else if (sc.type === "fd") {
+    const matStr = formatMoney(res.maturity, sc.currency);
+    const gainStr = formatMoney(res.gain, sc.currency);
+    const amtStr = formatMoney(sc.amount, sc.currency);
+    const namePrefix = sc.bankName ? `${sc.bankName} ` : "";
+    dynamicTitle = `${namePrefix}${amtStr} FD for ${yearLabel}: ${matStr} Maturity @ ${sc.annualRate}% (2026)`;
+    dynamicDescription = `${namePrefix}${amtStr} Fixed Deposit for ${yearLabel} at ${sc.annualRate}% p.a. (quarterly compounding) matures to ${matStr}. Total interest earned: ${gainStr}. Check full rate table.`;
+  } else if (sc.type === "sip") {
+    const matStr = formatMoney(res.maturity, sc.currency);
+    const invStr = formatMoney(res.invested, sc.currency);
+    const gainStr = formatMoney(res.gain, sc.currency);
+    dynamicTitle = `${formatMoney(sc.amount, sc.currency)} SIP for ${yearLabel}: ${matStr} Maturity @ ${sc.annualRate}% (2026)`;
+    dynamicDescription = `A ${formatMoney(sc.amount, sc.currency)}/month SIP for ${yearLabel} at ${sc.annualRate}% p.a. grows to ${matStr}. Total invested: ${invStr}, wealth gain: ${gainStr}. Interactive schedule inside.`;
+  } else if (sc.type === "lumpsum") {
+    const matStr = formatMoney(res.maturity, sc.currency);
+    const gainStr = formatMoney(res.gain, sc.currency);
+    dynamicTitle = `${formatMoney(sc.amount, sc.currency)} Lump Sum for ${yearLabel}: ${matStr} @ ${sc.annualRate}% (2026)`;
+    dynamicDescription = `One-time ${formatMoney(sc.amount, sc.currency)} investment grows to ${matStr} in ${yearLabel} at ${sc.annualRate}% CAGR (profit: ${gainStr}). Compare 11%, 12% & 13% returns.`;
+  } else {
+    const matStr = formatMoney(res.maturity, sc.currency);
+    const gainStr = formatMoney(res.gain, sc.currency);
+    dynamicTitle = `${formatMoney(sc.amount, sc.currency)}/mo Compounded for ${yearLabel}: ${matStr} (2026)`;
+    dynamicDescription = `Monthly ${formatMoney(sc.amount, sc.currency)} contribution at ${sc.annualRate}% compounds to ${matStr} over ${yearLabel} (total gain: ${gainStr}). Free interactive calculator.`;
+  }
+
   return {
-    title: `${sc.seoTitle} | RupeeMetric`,
-    description: sc.seoDescription,
+    title: dynamicTitle,
+    description: dynamicDescription,
     alternates: {
       canonical: `/scenarios/${sc.slug}`,
     },
     openGraph: {
-      title: `${sc.seoTitle} | RupeeMetric`,
-      description: sc.seoDescription,
+      title: dynamicTitle,
+      description: dynamicDescription,
       url: `https://www.rupeemetric.in/scenarios/${sc.slug}`,
       type: "article",
     },

@@ -229,13 +229,20 @@ const fdBanks = [
   { slug: "axis", name: "Axis Bank", rate: 7.2 },
   { slug: "kotak", name: "Kotak Bank", rate: 7.4 },
   { slug: "post-office", name: "Post Office TD", rate: 7.5 },
+  { slug: "pnb", name: "PNB", rate: 7.25 },
+  { slug: "bob", name: "Bank of Baroda", rate: 7.15 },
+  { slug: "canara", name: "Canara Bank", rate: 7.25 },
 ];
 const fdBankAmounts = [
+  { val: 10000, label: "10k", display: "₹10,000" },
+  { val: 25000, label: "25k", display: "₹25,000" },
   { val: 50000, label: "50k", display: "₹50,000" },
   { val: 100000, label: "1-lakh", display: "₹1 Lakh" },
   { val: 200000, label: "2-lakh", display: "₹2 Lakh" },
+  { val: 300000, label: "3-lakh", display: "₹3 Lakh" },
   { val: 500000, label: "5-lakh", display: "₹5 Lakh" },
   { val: 1000000, label: "10-lakh", display: "₹10 Lakh" },
+  { val: 1500000, label: "15-lakh", display: "₹15 Lakh" },
   { val: 2500000, label: "25-lakh", display: "₹25 Lakh" },
 ];
 const fdBankYears = [1, 2, 3, 5, 10];

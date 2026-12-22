@@ -6,7 +6,7 @@ import { SALARIES } from "@/data/salaries";
 import { GUIDES } from "@/data/guides";
 
 const BASE_URL = "https://www.rupeemetric.in";
-const LAST_MODIFIED = "2026-12-16";
+const LAST_MODIFIED = "2026-12-22";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

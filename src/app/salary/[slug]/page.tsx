@@ -22,13 +22,22 @@ export async function generateMetadata({
   const { slug } = await params;
   const sal = getSalaryBySlug(slug);
   if (!sal) return {};
+
+  const newReg = calculateNewRegimeTax(sal.annualCtc);
+  const oldReg = calculateOldRegimeTax(sal.annualCtc, 150000);
+  const estMonthlyPf = Math.round((sal.annualCtc * 0.4 * 0.12) / 12);
+  const inHandAfterPf = Math.max(0, newReg.inHandMonthly - estMonthlyPf);
+
+  const dynamicTitle = `${sal.lpa} LPA In-Hand Salary (2026): ${formatMoney(inHandAfterPf, "INR")}/mo Take-Home | RupeeMetric`;
+  const dynamicDescription = `${sal.lpa} LPA monthly in-hand salary is ${formatMoney(newReg.inHandMonthly, "INR")}/mo before PF (~${formatMoney(inHandAfterPf, "INR")}/mo after PF) under FY 2025-26 New Regime. New tax: ${formatMoney(newReg.totalTax, "INR")} vs Old tax: ${formatMoney(oldReg.totalTax, "INR")}.`;
+
   return {
-    title: sal.seoTitle,
-    description: sal.seoDescription,
+    title: dynamicTitle,
+    description: dynamicDescription,
     alternates: { canonical: `/salary/${sal.slug}` },
     openGraph: {
-      title: sal.seoTitle,
-      description: sal.seoDescription,
+      title: dynamicTitle,
+      description: dynamicDescription,
       url: `https://www.rupeemetric.in/salary/${sal.slug}`,
       type: "article",
     },
