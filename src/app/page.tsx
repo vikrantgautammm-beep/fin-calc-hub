@@ -29,7 +29,7 @@ export default function HomePage() {
       "@type": "Organization",
       name: "RupeeMetric",
       url: "https://www.rupeemetric.in",
-      logo: "https://www.rupeemetric.in/logo.svg",
+      logo: "https://www.rupeemetric.in/icon-192.png",
     },
   };
 
