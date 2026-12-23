@@ -6,6 +6,7 @@ import { GUIDES } from "@/data/guides";
 import { SALARIES } from "@/data/salaries";
 import { AdSlot } from "@/components/AdSlot";
 import { HeroQuickCalc, HomeCalculatorExplorer } from "@/components/HomeDirectory";
+import { LiveNewsFeed } from "@/components/LiveNewsFeed";
 
 export default function HomePage() {
   const featuredScenarios = [
@@ -263,6 +264,25 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Live Finance News Strip */}
+      <section className="space-y-5">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-800">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              Live Updates
+            </p>
+            <h2 className="font-display text-3xl text-slate-950 sm:text-4xl">
+              Latest India Finance News
+            </h2>
+          </div>
+          <Link href="/news" className="text-sm font-semibold text-emerald-800 hover:underline">
+            All News →
+          </Link>
+        </div>
+        <LiveNewsFeed compact limit={4} />
       </section>
     </div>
   );

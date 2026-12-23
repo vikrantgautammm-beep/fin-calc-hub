@@ -6,8 +6,9 @@ import { LogoMark } from "@/components/Logo";
 
 const NAV_LINKS = [
   { href: "/#calculators", label: "Calculators" },
+  { href: "/news", label: "Live News" },
   { href: "/salary", label: "In-Hand Salary" },
-  { href: "/scenarios", label: "Scenarios (975+)" },
+  { href: "/scenarios", label: "Scenarios (1,260+)" },
   { href: "/compare", label: "Comparisons" },
   { href: "/guides", label: "Guides" },
   { href: "/about", label: "About" },
@@ -35,6 +36,10 @@ export function Navbar() {
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
           <Link href="/#calculators" className="hover:text-slate-950 transition-colors">
             Calculators
+          </Link>
+          <Link href="/news" className="inline-flex items-center gap-1.5 hover:text-slate-950 transition-colors">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            News
           </Link>
           <Link href="/salary" className="hover:text-slate-950 transition-colors">
             Salary

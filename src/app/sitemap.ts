@@ -11,6 +11,7 @@ const LAST_MODIFIED = "2026-12-23";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
+    "/news",
     "/scenarios",
     "/compare",
     "/salary",
@@ -22,8 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((route) => ({
     url: `${BASE_URL}${route}`,
     lastModified: LAST_MODIFIED,
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
+    changeFrequency: (route === "/news" ? "hourly" : "weekly") as "hourly" | "weekly",
+    priority: route === "" ? 1.0 : route === "/news" ? 0.9 : 0.8,
   }));
 
   const calcRoutes = CALCULATORS.map((c) => ({
