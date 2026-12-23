@@ -27,11 +27,25 @@ export default function NewsPage() {
     ],
   };
 
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Live India Finance News — RupeeMetric",
+    url: "https://rupeemetric.in/news",
+    inLanguage: "en-IN",
+    description:
+      "Real-time headlines covering Indian stock markets, mutual fund SIPs, RBI repo rates, bank FD rates, home loans, and income tax updates.",
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       <nav className="text-xs text-slate-500 flex items-center gap-2">
