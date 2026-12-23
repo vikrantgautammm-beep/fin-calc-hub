@@ -188,7 +188,34 @@ export default async function ScenarioDetailPage({
         <h1 className="text-2xl font-extrabold text-slate-900 sm:text-4xl">
           {sc.title}
         </h1>
-        <p className="text-sm text-slate-600">{sc.highlightNote}</p>
+        <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-slate-700">
+          {"emi" in summary ? (
+            <>
+              For a <strong>{formatMoney(sc.amount, sc.currency)}</strong>{" "}
+              {sc.bankName ? `${sc.bankName} ` : ""}loan at{" "}
+              <strong>{sc.annualRate}% p.a.</strong> for{" "}
+              <strong>{sc.years === 1 ? "1 year" : `${sc.years} years`}</strong>, the
+              monthly EMI is <strong>{formatMoney(summary.emi, sc.currency)}</strong>.
+              Total interest payable over {summary.months} months is{" "}
+              <strong>{formatMoney(summary.totalInterest, sc.currency)}</strong>, bringing
+              total repayment to{" "}
+              <strong>{formatMoney(summary.totalPayment, sc.currency)}</strong>.
+            </>
+          ) : (
+            <>
+              Investing <strong>{formatMoney(sc.amount, sc.currency)}</strong>
+              {sc.type === "sip" || sc.type === "compound" ? " per month" : ""}{" "}
+              {sc.bankName ? `in ${sc.bankName} ` : ""}at{" "}
+              <strong>{sc.annualRate}% p.a.</strong> for{" "}
+              <strong>{sc.years === 1 ? "1 year" : `${sc.years} years`}</strong> grows to{" "}
+              <strong>{formatMoney(summary.maturity, sc.currency)}</strong> — including{" "}
+              <strong>{formatMoney(summary.gain, sc.currency)}</strong> in total interest /
+              wealth gain on{" "}
+              <strong>{formatMoney(summary.invested, sc.currency)}</strong> invested.
+            </>
+          )}
+        </p>
+        <p className="text-xs text-slate-500">{sc.highlightNote}</p>
       </header>
 
       {/* Instant Server-Rendered Summary */}
@@ -310,6 +337,85 @@ export default async function ScenarioDetailPage({
                   </tr>
                 );
               })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Year-by-Year Breakdown Table (Rich Content for Rankings) */}
+      <section className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4">
+        <h2 className="text-lg font-bold text-slate-900">
+          Year-by-Year {"emi" in summary ? "Balance & Interest" : "Growth"} Schedule
+        </h2>
+        <div className="overflow-x-auto rounded-xl border border-stone-200">
+          <table className="w-full text-left text-xs sm:text-sm">
+            <thead className="bg-stone-50 text-slate-600">
+              <tr>
+                <th className="px-4 py-2.5 font-semibold">Year</th>
+                {"emi" in summary ? (
+                  <>
+                    <th className="px-4 py-2.5 font-semibold">Principal Paid</th>
+                    <th className="px-4 py-2.5 font-semibold">Interest Paid</th>
+                    <th className="px-4 py-2.5 font-semibold">Ending Balance</th>
+                  </>
+                ) : (
+                  <>
+                    <th className="px-4 py-2.5 font-semibold">Total Invested</th>
+                    <th className="px-4 py-2.5 font-semibold">Interest / Gain</th>
+                    <th className="px-4 py-2.5 font-semibold">Year-End Value</th>
+                  </>
+                )}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100 tabular-nums">
+              {(() => {
+                if ("emi" in summary) {
+                  const r = sc.annualRate / 100 / 12;
+                  let bal = sc.amount;
+                  const rows = [];
+                  for (let y = 1; y <= sc.years; y++) {
+                    let prinY = 0;
+                    let intY = 0;
+                    for (let m = 0; m < 12; m++) {
+                      if (bal <= 0) break;
+                      const intM = bal * r;
+                      const prinM = Math.min(bal, summary.emi - intM);
+                      bal = Math.max(0, bal - prinM);
+                      prinY += prinM;
+                      intY += intM;
+                    }
+                    rows.push(
+                      <tr key={y} className="hover:bg-stone-50">
+                        <td className="px-4 py-2 font-medium">Year {y}</td>
+                        <td className="px-4 py-2">{formatMoney(prinY, sc.currency)}</td>
+                        <td className="px-4 py-2 text-amber-800">{formatMoney(intY, sc.currency)}</td>
+                        <td className="px-4 py-2 font-semibold">{formatMoney(bal, sc.currency)}</td>
+                      </tr>
+                    );
+                  }
+                  return rows;
+                }
+                const rows = [];
+                for (let y = 1; y <= sc.years; y++) {
+                  const yr =
+                    sc.type === "sip"
+                      ? calculateSIP(sc.amount, sc.annualRate, y)
+                      : sc.type === "fd"
+                      ? calculateFD(sc.amount, sc.annualRate, y)
+                      : sc.type === "lumpsum"
+                      ? calculateLumpsum(sc.amount, sc.annualRate, y)
+                      : calculateCompound(sc.initialPrincipal ?? 0, sc.amount, sc.annualRate, y);
+                  rows.push(
+                    <tr key={y} className="hover:bg-stone-50">
+                      <td className="px-4 py-2 font-medium">Year {y}</td>
+                      <td className="px-4 py-2">{formatMoney(yr.invested, sc.currency)}</td>
+                      <td className="px-4 py-2 text-emerald-800">+{formatMoney(yr.gain, sc.currency)}</td>
+                      <td className="px-4 py-2 font-semibold">{formatMoney(yr.maturity, sc.currency)}</td>
+                    </tr>
+                  );
+                }
+                return rows;
+              })()}
             </tbody>
           </table>
         </div>

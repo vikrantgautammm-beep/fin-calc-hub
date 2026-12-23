@@ -107,18 +107,42 @@ export default function HomePage() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
-              Popular Searches
+              Bank &amp; Post Office Hub
             </p>
             <h2 className="font-display text-3xl text-slate-950 sm:text-4xl">
-              Pre-Calculated Scenarios
+              Top FD &amp; Govt Scheme Calculators
             </h2>
           </div>
           <Link href="/scenarios" className="text-sm font-semibold text-emerald-800 hover:underline">
-            Browse all {SCENARIOS.length} →
+            All {SCENARIOS.length} →
           </Link>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {[
+            { href: "/calculators/post-office-fd-calculator", label: "Post Office FD", sub: "7.5% p.a." },
+            { href: "/calculators/sbi-fd-calculator", label: "SBI FD Calc", sub: "7.0% p.a." },
+            { href: "/calculators/axis-fd-calculator", label: "Axis FD Calc", sub: "7.2% p.a." },
+            { href: "/calculators/hdfc-fd-calculator", label: "HDFC FD Calc", sub: "7.25% p.a." },
+            { href: "/calculators/icici-fd-calculator", label: "ICICI FD Calc", sub: "7.25% p.a." },
+            { href: "/calculators/post-office-rd-calculator", label: "Post Office RD", sub: "6.7% Govt" },
+            { href: "/calculators/post-office-mis-calculator", label: "Post Office MIS", sub: "7.4% Monthly" },
+            { href: "/calculators/ppf-calculator", label: "PPF Calculator", sub: "7.1% Tax-Free" },
+            { href: "/calculators/ssy-calculator", label: "SSY Calculator", sub: "8.2% Tax-Free" },
+            { href: "/calculators/scss-calculator", label: "SCSS Calculator", sub: "8.2% Quarterly" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-xl border border-stone-200 bg-white px-3.5 py-3 hover:border-emerald-700 hover:shadow-sm transition-all"
+            >
+              <p className="text-xs font-bold text-slate-900">{item.label}</p>
+              <p className="text-[11px] font-medium text-emerald-700 mt-0.5">{item.sub}</p>
+            </Link>
+          ))}
+        </div>
+
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 pt-2">
           {featuredScenarios.map(
             (sc) =>
               sc && (
