@@ -5,14 +5,25 @@ export interface NewsItem {
   link: string;
   source: string;
   pubDate: string;
+  timestamp: number;
   topic: string;
 }
 
-const TOPIC_QUERIES: Record<string, string> = {
-  all: "India personal finance RBI mutual fund SIP",
-  markets: "Sensex Nifty mutual fund SIP India",
-  rates: "RBI repo rate FD interest rate home loan India",
-  tax: "India income tax GST budget personal finance",
+const TOPIC_URLS: Record<string, string> = {
+  // Official Google News India Business Headlines = real-time breaking stories (minutes/hours old)
+  all: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en",
+  markets:
+    "https://news.google.com/rss/search?q=" +
+    encodeURIComponent("(Sensex OR Nifty OR stock market OR mutual fund OR SIP) when:2d") +
+    "&hl=en-IN&gl=IN&ceid=IN:en",
+  rates:
+    "https://news.google.com/rss/search?q=" +
+    encodeURIComponent("(RBI OR repo rate OR FD rate OR home loan OR fixed deposit) when:7d") +
+    "&hl=en-IN&gl=IN&ceid=IN:en",
+  tax:
+    "https://news.google.com/rss/search?q=" +
+    encodeURIComponent("(income tax OR GST OR ITR OR budget OR SEBI) when:7d") +
+    "&hl=en-IN&gl=IN&ceid=IN:en",
 };
 
 function decodeHtml(str: string): string {
@@ -30,9 +41,10 @@ function decodeHtml(str: string): string {
 
 function parseRss(xml: string, topic: string): NewsItem[] {
   const items: NewsItem[] = [];
+  const seen = new Set<string>();
   const matches = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
 
-  for (const block of matches.slice(0, 18)) {
+  for (const block of matches) {
     const rawTitle = block.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "";
     const link = block.match(/<link>([\s\S]*?)<\/link>/)?.[1]?.trim() || "";
     const pubDate = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]?.trim() || "";
@@ -41,7 +53,6 @@ function parseRss(xml: string, topic: string): NewsItem[] {
     let title = decodeHtml(rawTitle);
     let source = decodeHtml(sourceTag);
 
-    // Google News titles often end with " - Source Name"
     if (!source && title.includes(" - ")) {
       const idx = title.lastIndexOf(" - ");
       source = title.slice(idx + 3).trim();
@@ -50,32 +61,37 @@ function parseRss(xml: string, topic: string): NewsItem[] {
       title = title.slice(0, title.length - source.length - 3).trim();
     }
 
-    if (title && link.startsWith("http")) {
+    const timestamp = Date.parse(pubDate) || 0;
+    const key = title.toLowerCase();
+
+    if (title && link.startsWith("http") && !seen.has(key)) {
+      seen.add(key);
       items.push({
         title,
         link,
         source: source || "Finance News",
         pubDate,
+        timestamp,
         topic,
       });
     }
   }
 
-  return items;
+  // Strictly sort newest first
+  return items.sort((a, b) => b.timestamp - a.timestamp).slice(0, 18);
 }
 
 export async function GET(req: NextRequest) {
   const rawTopic = (req.nextUrl.searchParams.get("topic") || "all").toLowerCase();
-  const topic = rawTopic in TOPIC_QUERIES ? rawTopic : "all";
-  const query = encodeURIComponent(TOPIC_QUERIES[topic]);
-  const rssUrl = `https://news.google.com/rss/search?q=${query}&hl=en-IN&gl=IN&ceid=IN:en`;
+  const topic = rawTopic in TOPIC_URLS ? rawTopic : "all";
+  const rssUrl = TOPIC_URLS[topic];
 
   try {
     const res = await fetch(rssUrl, {
       headers: {
         "User-Agent": "Mozilla/5.0 (compatible; RupeeMetricBot/1.0; +https://rupeemetric.in)",
       },
-      next: { revalidate: 900 },
+      cache: "no-store",
     });
 
     if (!res.ok) {
@@ -92,7 +108,7 @@ export async function GET(req: NextRequest) {
       { items, topic, updatedAt: new Date().toISOString() },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=900, stale-while-revalidate=1800",
+          "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60",
         },
       }
     );

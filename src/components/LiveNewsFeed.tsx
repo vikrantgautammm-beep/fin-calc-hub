@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 interface NewsItem {
@@ -12,17 +12,21 @@ interface NewsItem {
 }
 
 const TOPICS = [
-  { id: "all", label: "All Finance" },
+  { id: "all", label: "Breaking Business" },
   { id: "markets", label: "Markets & SIP" },
   { id: "rates", label: "FD & Home Loans" },
   { id: "tax", label: "Tax & Policy" },
 ] as const;
 
-function timeAgo(pubDate: string): string {
-  if (!pubDate) return "Recent";
+const REFRESH_SECONDS = 60;
+
+function timeAgo(pubDate: string, nowTs: number): string {
+  if (!pubDate || !nowTs) return "Recent";
   const ts = Date.parse(pubDate);
   if (Number.isNaN(ts)) return "Recent";
-  const diffMin = Math.max(1, Math.floor((Date.now() - ts) / 60000));
+  const diffSec = Math.max(0, Math.floor((nowTs - ts) / 1000));
+  if (diffSec < 60) return `${diffSec}s ago`;
+  const diffMin = Math.floor(diffSec / 60);
   if (diffMin < 60) return `${diffMin}m ago`;
   const diffHr = Math.floor(diffMin / 60);
   if (diffHr < 24) return `${diffHr}h ago`;
@@ -41,28 +45,50 @@ export function LiveNewsFeed({
   const [items, setItems] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [nowTs, setNowTs] = useState<number>(0);
+  const [countdown, setCountdown] = useState<number>(REFRESH_SECONDS);
 
-  const loadNews = async (selectedTopic: string) => {
-    setLoading(true);
+  const loadNews = useCallback(async (selectedTopic: string, silent = false) => {
+    if (!silent) setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`/api/news?topic=${encodeURIComponent(selectedTopic)}`);
+      const res = await fetch(
+        `/api/news?topic=${encodeURIComponent(selectedTopic)}&t=${Date.now()}`,
+        { cache: "no-store" }
+      );
       if (!res.ok) throw new Error("Unable to load news right now");
       const data = await res.json();
       setItems(Array.isArray(data.items) ? data.items : []);
-      setUpdatedAt(data.updatedAt || null);
+      setNowTs(Date.now());
+      setCountdown(REFRESH_SECONDS);
     } catch {
-      setError("Live news feed is temporarily unavailable. Please try again in a moment.");
-      setItems([]);
+      if (!silent) {
+        setError("Live news feed is temporarily unavailable. Please try again in a moment.");
+        setItems([]);
+      }
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    loadNews(topic);
-  }, [topic]);
+    loadNews(topic, false);
+  }, [topic, loadNews]);
+
+  // Live 1-second clock tick + auto-refresh every 60 seconds
+  useEffect(() => {
+    const tick = setInterval(() => {
+      setNowTs(Date.now());
+      setCountdown((prev) => {
+        if (prev <= 1) {
+          loadNews(topic, true);
+          return REFRESH_SECONDS;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(tick);
+  }, [topic, loadNews]);
 
   const displayed = limit ? items.slice(0, limit) : items;
 
@@ -87,21 +113,16 @@ export function LiveNewsFeed({
             ))}
           </div>
           <div className="flex items-center gap-3 text-xs text-slate-500">
-            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              Live Feed
+              Live · Auto-refresh in {countdown}s
             </span>
-            {updatedAt && (
-              <span className="hidden sm:inline">
-                Updated {timeAgo(updatedAt)}
-              </span>
-            )}
             <button
               type="button"
-              onClick={() => loadNews(topic)}
+              onClick={() => loadNews(topic, false)}
               className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-700 hover:text-emerald-800 transition-colors"
             >
-              Refresh
+              Refresh Now
             </button>
           </div>
         </div>
@@ -146,8 +167,8 @@ export function LiveNewsFeed({
                   <span className="truncate font-bold uppercase tracking-wider text-emerald-800">
                     {item.source}
                   </span>
-                  <span className="shrink-0 text-slate-400">
-                    {timeAgo(item.pubDate)}
+                  <span className="shrink-0 tabular-nums font-medium text-slate-500">
+                    {timeAgo(item.pubDate, nowTs)}
                   </span>
                 </div>
                 <h3 className="mt-2.5 text-sm font-bold leading-snug text-slate-900 group-hover:text-emerald-800 line-clamp-3">
