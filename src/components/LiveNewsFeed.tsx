@@ -154,32 +154,33 @@ export function LiveNewsFeed({
         </div>
       ) : (
         <div className={`grid gap-4 ${compact ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
-          {displayed.map((item, idx) => (
-            <a
-              key={`${item.link}-${idx}`}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition-all hover:border-emerald-700/60 hover:shadow-md"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="truncate font-bold uppercase tracking-wider text-emerald-800">
-                    {item.source}
-                  </span>
-                  <span className="shrink-0 tabular-nums font-medium text-slate-500">
-                    {timeAgo(item.pubDate, nowTs)}
-                  </span>
+          {displayed.map((item, idx) => {
+            const briefHref = `/news/read?title=${encodeURIComponent(item.title)}&source=${encodeURIComponent(item.source)}&url=${encodeURIComponent(item.link)}&date=${encodeURIComponent(item.pubDate)}`;
+            return (
+              <Link
+                key={`${item.link}-${idx}`}
+                href={briefHref}
+                className="group flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition-all hover:border-emerald-700/60 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="truncate font-bold uppercase tracking-wider text-emerald-800">
+                      {item.source}
+                    </span>
+                    <span className="shrink-0 tabular-nums font-medium text-slate-500">
+                      {timeAgo(item.pubDate, nowTs)}
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 text-sm font-bold leading-snug text-slate-900 group-hover:text-emerald-800 line-clamp-3">
+                    {item.title}
+                  </h3>
                 </div>
-                <h3 className="mt-2.5 text-sm font-bold leading-snug text-slate-900 group-hover:text-emerald-800 line-clamp-3">
-                  {item.title}
-                </h3>
-              </div>
-              <span className="mt-4 inline-flex items-center text-xs font-semibold text-emerald-700">
-                Read story <span className="ml-1 transition-transform group-hover:translate-x-0.5">↗</span>
-              </span>
-            </a>
-          ))}
+                <span className="mt-4 inline-flex items-center text-xs font-semibold text-emerald-700">
+                  Read brief &amp; calculate <span className="ml-1 transition-transform group-hover:translate-x-0.5">→</span>
+                </span>
+              </Link>
+            );
+          })}
         </div>
       )}
 
