@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
+import { NewsTicker } from "@/components/NewsTicker";
 import { Footer } from "@/components/Footer";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -104,6 +105,7 @@ export default function RootLayout({
           </>
         )}
         <Navbar />
+        <NewsTicker />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

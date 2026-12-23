@@ -6,6 +6,7 @@ import { GUIDES } from "@/data/guides";
 import { SALARIES } from "@/data/salaries";
 import { AdSlot } from "@/components/AdSlot";
 import { HeroQuickCalc, HomeCalculatorExplorer } from "@/components/HomeDirectory";
+import { CroreGoalWidget } from "@/components/CroreGoalWidget";
 import { LiveNewsFeed } from "@/components/LiveNewsFeed";
 
 export default function HomePage() {
@@ -150,6 +151,9 @@ export default function HomePage() {
       </section>
 
       <AdSlot slotName="top-banner" />
+
+      {/* Interactive ₹1 Crore Goal Simulator */}
+      <CroreGoalWidget />
 
       {/* Searchable & Filterable Calculator Directory */}
       <HomeCalculatorExplorer

@@ -159,6 +159,24 @@ export function InteractiveCalculator({
   );
   const [gstMode, setGstMode] = useState<"add" | "remove">("add");
   const [copied, setCopied] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  const handleSaveSnapshot = () => {
+    try {
+      const key = "rupeemetric_saved_calcs";
+      const existing = JSON.parse(localStorage.getItem(key) || "[]");
+      const entry = {
+        slug,
+        label: `${slug.replace(/-/g, " ")} · ${formatMoney(amount, currency)} @ ${rate}% (${years}y)`,
+        url: window.location.pathname,
+        savedAt: new Date().toLocaleDateString("en-IN"),
+      };
+      const updated = [entry, ...existing.filter((x: { label: string }) => x.label !== entry.label)].slice(0, 5);
+      localStorage.setItem(key, JSON.stringify(updated));
+      setSavedNotice(true);
+      setTimeout(() => setSavedNotice(false), 2000);
+    } catch {}
+  };
 
   const handleCopyLink = () => {
     if (typeof window !== "undefined" && navigator.clipboard) {
@@ -182,6 +200,13 @@ export function InteractiveCalculator({
           Interactive Calculator
         </h2>
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleSaveSnapshot}
+            className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:border-emerald-700 hover:text-emerald-800 active:scale-95 transition-all"
+          >
+            {savedNotice ? "Saved ★" : "☆ Save"}
+          </button>
           <button
             type="button"
             onClick={handleCopyLink}
