@@ -53,7 +53,7 @@ export function CroreGoalWidget() {
   const targetYear = 2026 + active.years;
 
   return (
-    <section className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.08)] space-y-6">
+    <section className="rounded-3xl border border-stone-200 bg-white p-4.5 sm:p-8 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.08)] space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-stone-100 pb-5">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
@@ -151,7 +151,7 @@ export function CroreGoalWidget() {
               <span className="inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" /> Wealth Gain</span>
             </span>
           </div>
-          <div className="flex h-52 items-end gap-1.5 sm:gap-2.5 rounded-2xl border border-stone-200 bg-stone-50/70 px-3 pt-6 pb-2">
+          <div className="flex h-44 sm:h-52 items-end gap-1 sm:gap-2.5 rounded-2xl border border-stone-200 bg-stone-50/70 px-2 sm:px-3 pt-5 pb-2">
             {chartBars.map((bar) => {
               const totalH = Math.max(8, Math.round((bar.balance / maxBal) * 100));
               const invPct = Math.min(100, Math.round((bar.invested / Math.max(1, bar.balance)) * 100));

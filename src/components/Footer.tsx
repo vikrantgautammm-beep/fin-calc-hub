@@ -3,7 +3,7 @@ import { LogoMark } from "@/components/Logo";
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-stone-200 bg-white text-slate-600">
+    <footer className="mt-16 sm:mt-20 border-t border-stone-200 bg-white text-slate-600 pb-16 md:pb-0">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">

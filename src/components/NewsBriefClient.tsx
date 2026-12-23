@@ -248,7 +248,7 @@ export function NewsBriefClient() {
       <div className="grid gap-8 lg:grid-cols-12 items-start">
         {/* Main Editorial Brief + Matched Calculator */}
         <div className="lg:col-span-8 space-y-8">
-          <article className="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.08)] space-y-6">
+          <article className="rounded-3xl border border-stone-200 bg-white p-4.5 sm:p-8 shadow-[0_12px_40px_-16px_rgba(15,23,42,0.08)] space-y-5 sm:space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-full bg-slate-950 px-3 py-1 font-bold uppercase tracking-wider text-white">
@@ -290,7 +290,7 @@ export function NewsBriefClient() {
                   href={safeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-xl bg-slate-950 px-5 py-3 text-xs sm:text-sm font-bold text-white hover:bg-emerald-800 active:scale-[0.98] transition-all"
+                  className="w-full sm:w-auto text-center rounded-xl bg-slate-950 px-5 py-3 text-xs sm:text-sm font-bold text-white hover:bg-emerald-800 active:scale-[0.98] transition-all"
                 >
                   Read Full Story on {source} ↗
                 </a>
