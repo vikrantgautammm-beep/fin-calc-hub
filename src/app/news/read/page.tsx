@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function NewsBriefPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Suspense
         fallback={
           <div className="rounded-2xl border border-stone-200 bg-white p-8 text-sm text-slate-500">
