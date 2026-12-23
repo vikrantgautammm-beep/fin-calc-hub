@@ -94,6 +94,61 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 4-Card Intent Selector (Hick's Law — guides visitors in 1 tap) */}
+      <section className="space-y-4">
+        <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+          What do you want to calculate today?
+        </p>
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              href: "/calculators/sip-calculator",
+              tag: "WEALTH",
+              title: "Grow My Savings",
+              desc: "SIP, Lump Sum, Post Office FD, PPF & SSY returns",
+              accent: "border-emerald-200 hover:border-emerald-600 bg-emerald-50/40",
+            },
+            {
+              href: "/calculators/emi-calculator",
+              tag: "LOANS",
+              title: "Plan a Loan & Save EMI",
+              desc: "SBI, HDFC, ICICI Home/Car EMI & prepayment math",
+              accent: "border-amber-200 hover:border-amber-600 bg-amber-50/40",
+            },
+            {
+              href: "/salary",
+              tag: "CAREER & TAX",
+              title: "Check In-Hand Salary",
+              desc: "3–100 LPA take-home pay, New vs Old Tax Regime",
+              accent: "border-blue-200 hover:border-blue-600 bg-blue-50/40",
+            },
+            {
+              href: "/news",
+              tag: "LIVE FEED",
+              title: "Read Breaking Finance",
+              desc: "Live RBI rates, Nifty/Sensex, gold & tax headlines",
+              accent: "border-stone-200 hover:border-slate-500 bg-white",
+            },
+          ].map((card) => (
+            <Link
+              key={card.href}
+              href={card.href}
+              className={`group rounded-2xl border p-4.5 transition-all hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.98] ${card.accent}`}
+            >
+              <span className="text-[10px] font-bold tracking-widest text-slate-500">
+                {card.tag}
+              </span>
+              <h2 className="mt-1 text-base font-bold text-slate-950 group-hover:text-emerald-800 transition-colors">
+                {card.title} →
+              </h2>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                {card.desc}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <AdSlot slotName="top-banner" />
 
       {/* Searchable & Filterable Calculator Directory */}
