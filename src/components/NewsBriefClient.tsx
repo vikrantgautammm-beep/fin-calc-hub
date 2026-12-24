@@ -222,18 +222,24 @@ export function NewsBriefClient() {
       .catch(() => {});
   }, [ctx.apiTopic, title]);
 
+  const cleanShareUrl = "https://rupeemetric.in/news";
+  const shareMessage = [
+    `*${title}*`,
+    "",
+    `Source: ${source}`,
+    `Read brief & check calculator on RupeeMetric:`,
+    cleanShareUrl,
+  ].join("\n");
+
   const handleCopy = () => {
     if (typeof window !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(shareMessage);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
   };
 
-  const whatsappHref =
-    typeof window !== "undefined"
-      ? `https://wa.me/?text=${encodeURIComponent(`${title} — via RupeeMetric (${window.location.href})`)}`
-      : "#";
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
 
   return (
     <div className="space-y-8">
@@ -306,7 +312,7 @@ export function NewsBriefClient() {
                 onClick={handleCopy}
                 className="rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-3 text-xs font-semibold text-slate-700 hover:bg-stone-100 transition-colors"
               >
-                {copied ? "Copied ✓" : "Copy Link"}
+                {copied ? "Copied ✓" : "Copy Message"}
               </button>
               <a
                 href={whatsappHref}
