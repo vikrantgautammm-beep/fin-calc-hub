@@ -35,5 +35,15 @@
 - 1,260+ Pre-Calculated SIP, Bank Home/Car/Personal Loan EMI, FD & Lump Sum Scenarios: https://rupeemetric.in/scenarios
 - 45 CTC to In-Hand Salary Breakdowns (3 LPA to 100 LPA): https://rupeemetric.in/salary
 - 20 Side-by-Side Financial Comparisons: https://rupeemetric.in/compare
-- 6 Practical Money & Tax Guides: https://rupeemetric.in/guides
+- 10 In-Depth Money, Tax & Investment Guides: https://rupeemetric.in/guides
+  - How to Close a 20-Year Home Loan in Under 10 Years: https://rupeemetric.in/guides/how-to-close-home-loan-early
+  - New vs Old Tax Regime (FY 2025-26) Breakeven Guide: https://rupeemetric.in/guides/new-vs-old-tax-regime-fy-2025-26
+  - SIP Strategy for First ₹1 Crore Portfolio: https://rupeemetric.in/guides/sip-strategy-for-beginners-india
+  - Freelancer & Creator Pricing Guide: https://rupeemetric.in/guides/freelancer-pricing-guide-india
+  - 6-Month Emergency Fund Blueprint: https://rupeemetric.in/guides/emergency-fund-blueprint
+  - GST Basics for Freelancers & YouTubers: https://rupeemetric.in/guides/gst-invoicing-basics-creators-freelancers
+  - Post Office Saving Schemes Guide 2026: https://rupeemetric.in/guides/post-office-schemes-guide-2026
+  - Mutual Fund Taxation in India (LTCG/STCG): https://rupeemetric.in/guides/mutual-fund-taxation-india
+  - How to Reach a 750+ CIBIL Score Fast: https://rupeemetric.in/guides/how-to-improve-cibil-score-750
+  - Home Loan Tax Benefits in India (Sec 24b, 80C): https://rupeemetric.in/guides/home-loan-tax-benefits-india
 - Sitemap: https://rupeemetric.in/sitemap.xml

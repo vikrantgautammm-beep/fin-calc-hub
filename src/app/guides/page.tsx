@@ -15,13 +15,14 @@ export default function GuidesIndexPage() {
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
       <header className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">
-          Editorial Guides
+          {GUIDES.length} Editorial Playbooks
         </p>
         <h1 className="font-display text-3xl sm:text-4xl text-slate-950">
           Practical Money &amp; Tax Playbooks
         </h1>
-        <p className="text-sm text-slate-600">
-          In-depth guides backed by transparent math and linked calculators.
+        <p className="text-sm text-slate-600 max-w-2xl">
+          Original long-form guides with comparison tables, real-world INR math, FAQs, and
+          linked interactive calculators.
         </p>
       </header>
 
